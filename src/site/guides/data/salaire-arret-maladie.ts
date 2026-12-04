@@ -363,7 +363,7 @@ export const salaireArretMaladieGuide: Guide = {
         },
         {
           type: "paragraph",
-          text: `Pour les arrêts débutant à compter du 1er juillet 2026, le plafond mensuel retenu est de ${formatEuro(CURRENT_BAREME.monthlyCeiling)} et l'IJ maximale de ${formatEuro(CURRENT_BAREME.maxDailyIjssGross)} par jour. Au-delà du plafond, un salaire plus élevé n'augmente plus les IJSS.`,
+          text: "Le SMIC retenu pour le plafond est celui en vigueur le dernier jour du mois civil précédant le début de l'arrêt. Pour les arrêts débutant du 1er juillet au 31 décembre 2026, le plafond mensuel de salaire pris en compte est de 2 613,83 €, soit une indemnité maximale de 42,97 € brut par jour. Pour les arrêts débutant à compter du 1er janvier 2027, avec le SMIC en vigueur au 31 décembre 2026, ce plafond passe à 2 656,29 €, soit une indemnité maximale de 43,67 € brut par jour. Au-delà du plafond, un salaire plus élevé n'augmente plus les IJSS.",
         },
         {
           type: "paragraph",
@@ -756,7 +756,8 @@ export const salaireArretMaladieGuide: Guide = {
     },
     {
       question: "Quel est le montant maximum des IJSS maladie ?",
-      answer: `Pour les arrêts débutant à compter du 1er juillet 2026, le plafond mensuel retenu est de ${formatEuro(CURRENT_BAREME.monthlyCeiling)} et l'IJ maximale de ${formatEuro(CURRENT_BAREME.maxDailyIjssGross)} par jour.`,
+      answer:
+        "Le SMIC retenu pour le plafond est celui en vigueur le dernier jour du mois civil précédant le début de l'arrêt. Pour les arrêts débutant du 1er juillet au 31 décembre 2026, le plafond mensuel de salaire pris en compte est de 2 613,83 €, soit une indemnité maximale de 42,97 € brut par jour. Pour les arrêts débutant à compter du 1er janvier 2027, avec le SMIC en vigueur au 31 décembre 2026, ce plafond passe à 2 656,29 €, soit une indemnité maximale de 43,67 € brut par jour.",
     },
     {
       question: "Qu'est-ce que le délai de carence de 3 jours ?",
