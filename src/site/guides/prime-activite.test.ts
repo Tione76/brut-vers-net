@@ -169,10 +169,10 @@ describe("guide prime d'activité", () => {
     expect(computeReadingTime(guide)).toBeLessThanOrEqual(30);
   });
 
-  it("applique le barème D. 843-2 au SMIC de juin et le forfait Mayotte 2026-713", () => {
+  it("applique le barème D. 843-2 au SMIC de décembre et le forfait Mayotte 2026-713", () => {
     const blob = JSON.stringify(getGuideBySlug(slug)!);
-    expect(blob).toContain("726,29");
-    expect(blob).toContain("1 698,78");
+    expect(blob).toContain("738,09");
+    expect(blob).toContain("1 726,38");
     expect(blob).toContain("240,63");
     expect(blob).toContain("460");
     expect(blob).toContain("2026-713");
@@ -187,8 +187,10 @@ describe("guide prime d'activité", () => {
     expect(blob).toContain(
       "ne s'applique pas au conjoint ni aux bénéficiaires de la prime d'activité majorée",
     );
-    expect(blob).toContain("1 144,21");
-    expect(blob).toMatch(/au moins égal à 1[\s\u00a0\u202f]144/);
+    expect(blob).toContain("1 162,80");
+    expect(blob).toMatch(/seuil Service-Public, condition stricte/);
+    expect(blob).toMatch(/ne sert pas de seuil de calcul/);
+    expect(blob).toMatch(/mise à jour après la revalorisation du SMIC du 1er décembre 2026 reste à confirmer/);
   });
 
   it("dispose d'une route App Router dédiée", () => {

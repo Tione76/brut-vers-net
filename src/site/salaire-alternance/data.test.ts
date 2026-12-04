@@ -38,7 +38,7 @@ describe("salaire-alternance/data", () => {
     expect(ALTERNANCE_META_DESCRIPTION.length).toBeGreaterThan(110);
     expect(ALTERNANCE_META_DESCRIPTION.length).toBeLessThan(170);
     expect(ALTERNANCE_PUBLISHED_AT).toBe("2026-09-13");
-    expect(ALTERNANCE_UPDATED_AT).toBe("2026-09-13");
+    expect(ALTERNANCE_UPDATED_AT).toBe("2026-12-04");
   });
 
   it("fixe la grille d'apprentissage Service-Public (pourcentages et montants)", () => {
@@ -61,32 +61,32 @@ describe("salaire-alternance/data", () => {
       "26+": 100,
     });
 
-    expect(APPRENTICESHIP_AMOUNTS[1]["16-17"]).toBe(504.09);
-    expect(APPRENTICESHIP_AMOUNTS[1]["18-20"]).toBe(802.82);
-    expect(APPRENTICESHIP_AMOUNTS[1]["21-25"]).toBe(989.52);
-    expect(APPRENTICESHIP_AMOUNTS[1]["26+"]).toBe(1867.02);
-    expect(APPRENTICESHIP_AMOUNTS[2]["16-17"]).toBe(728.14);
-    expect(APPRENTICESHIP_AMOUNTS[2]["18-20"]).toBe(952.18);
-    expect(APPRENTICESHIP_AMOUNTS[2]["21-25"]).toBe(1138.88);
-    expect(APPRENTICESHIP_AMOUNTS[3]["16-17"]).toBe(1026.86);
-    expect(APPRENTICESHIP_AMOUNTS[3]["18-20"]).toBe(1250.9);
-    expect(APPRENTICESHIP_AMOUNTS[3]["21-25"]).toBe(1456.27);
-    expect(APPRENTICESHIP_AMOUNTS[3]["26+"]).toBe(1867.02);
+    expect(APPRENTICESHIP_AMOUNTS[1]["16-17"]).toBe(512.28);
+    expect(APPRENTICESHIP_AMOUNTS[1]["18-20"]).toBe(815.86);
+    expect(APPRENTICESHIP_AMOUNTS[1]["21-25"]).toBe(1005.6);
+    expect(APPRENTICESHIP_AMOUNTS[1]["26+"]).toBe(1897.35);
+    expect(APPRENTICESHIP_AMOUNTS[2]["16-17"]).toBe(739.97);
+    expect(APPRENTICESHIP_AMOUNTS[2]["18-20"]).toBe(967.65);
+    expect(APPRENTICESHIP_AMOUNTS[2]["21-25"]).toBe(1157.38);
+    expect(APPRENTICESHIP_AMOUNTS[3]["16-17"]).toBe(1043.54);
+    expect(APPRENTICESHIP_AMOUNTS[3]["18-20"]).toBe(1271.22);
+    expect(APPRENTICESHIP_AMOUNTS[3]["21-25"]).toBe(1479.93);
+    expect(APPRENTICESHIP_AMOUNTS[3]["26+"]).toBe(1897.35);
   });
 
   it("fixe les minima de professionnalisation Service-Public", () => {
-    expect(PROFESSIONNALISATION_AMOUNTS["under-21"]["below-bac-pro"].amount).toBe(1026.86);
-    expect(PROFESSIONNALISATION_AMOUNTS["under-21"]["bac-pro-or-equivalent"].amount).toBe(1213.57);
-    expect(PROFESSIONNALISATION_AMOUNTS["21-25"]["below-bac-pro"].amount).toBe(1306.92);
-    expect(PROFESSIONNALISATION_AMOUNTS["21-25"]["bac-pro-or-equivalent"].amount).toBe(1493.62);
-    expect(PROFESSIONNALISATION_AMOUNTS["26+"]["below-bac-pro"].amount).toBe(1867.02);
+    expect(PROFESSIONNALISATION_AMOUNTS["under-21"]["below-bac-pro"].amount).toBe(1043.54);
+    expect(PROFESSIONNALISATION_AMOUNTS["under-21"]["bac-pro-or-equivalent"].amount).toBe(1233.28);
+    expect(PROFESSIONNALISATION_AMOUNTS["21-25"]["below-bac-pro"].amount).toBe(1328.15);
+    expect(PROFESSIONNALISATION_AMOUNTS["21-25"]["bac-pro-or-equivalent"].amount).toBe(1517.88);
+    expect(PROFESSIONNALISATION_AMOUNTS["26+"]["below-bac-pro"].amount).toBe(1897.35);
   });
 
   it("génère un tableau apprentissage cohérent et des libellés non vides", () => {
     const rows = getApprenticeshipTableRows();
     expect(rows).toHaveLength(4);
     expect(rows[0][0]).toContain("16");
-    expect(ALTERNANCE_LABELS.y1_16).toContain("504");
+    expect(ALTERNANCE_LABELS.y1_16).toContain("512");
     expect(ALTERNANCE_LABELS.exemptionThreshold).toContain("948");
     expect(ALTERNANCE_SOURCES.servicePublicApprentissage.href).toContain("service-public");
   });
@@ -97,11 +97,13 @@ describe("salaire-alternance/data", () => {
     expect(cards[0].details).toHaveLength(3);
     expect(cards[3].details).toHaveLength(1);
     expect(APPRENTICESHIP_SHORT_CONTRACT_RATE_BONUS_POINTS).toBe(15);
-    // Grille euros Service-Public encore au barème de juin : à recalculer au prochain passage éditorial.
-    expect(APPRENTICESHIP_AMOUNTS[1]["26+"]).toBe(1867.02);
+    expect(APPRENTICESHIP_AMOUNTS[1]["26+"]).toBe(1897.35);
+    expect(computeApprenticeshipAmountFromRate(27)).toBe(512.28);
+    expect(computeApprenticeshipAmountFromRate(43)).toBe(815.86);
+    expect(computeApprenticeshipAmountFromRate(53)).toBe(1005.6);
     expect(
       Math.abs(computeApprenticeshipAmountFromRate(100) - APPRENTICESHIP_AMOUNTS[1]["26+"]),
-    ).toBeGreaterThan(1);
+    ).toBeLessThanOrEqual(0.01);
     expect(APPRENTICESHIP_EXEMPTION_THRESHOLD_GROSS).toBe(
       Math.round(ALTERNANCE_SMIC_MONTHLY_GROSS * 0.5 * 100) / 100,
     );

@@ -16,15 +16,15 @@ export const PRIME_ACTIVITE_BREADCRUMB = "Prime d'activité";
 export const PRIME_ACTIVITE_EDITORIAL_YEAR = 2026;
 
 /** Vérification documentaire réelle (pas une date de mise en ligne). */
-export const PRIME_ACTIVITE_VERIFIED_ON = "2026-10-16";
-export const PRIME_ACTIVITE_VERIFIED_ON_LABEL = "16 octobre 2026";
+export const PRIME_ACTIVITE_VERIFIED_ON = "2026-12-04";
+export const PRIME_ACTIVITE_VERIFIED_ON_LABEL = "4 décembre 2026";
 
 /**
  * Première publication effective : à confirmer au déploiement.
  * Tant que la page n'est pas en production, ces constantes restent locales.
  */
 export const PRIME_ACTIVITE_PUBLISHED_AT = "2026-10-15";
-export const PRIME_ACTIVITE_UPDATED_AT = "2026-10-16";
+export const PRIME_ACTIVITE_UPDATED_AT = "2026-12-04";
 
 export const PRIME_ACTIVITE_SEO_TITLE =
   "Prime d'activité : montants et plafonds (mis à jour)";
@@ -64,34 +64,43 @@ export const SEUIL_NON_VERSEMENT = 15;
 /**
  * Bonification individuelle, article D. 843-2 CSS (décret 2026-222).
  * Borne basse : 59 × SMIC horaire brut. Borne haute : 138 × SMIC horaire brut (1,15 SMIC).
- * Montant max : 37,7 % du forfait de base.
- * Conversions en euros : SMIC horaire 12,31 € depuis le 1er juin 2026.
+ * Montant max : 37,7 % du forfait de base (indépendant du SMIC).
+ * Conversions en euros actuelles : SMIC horaire 12,51 € depuis le 1er décembre 2026
+ * (Service-Public F2882, vérifié le 1er décembre 2026).
  */
 export const SMIC_HOURLY_JAN = 12.02;
 export const SMIC_HOURLY_JUN = 12.31;
+export const SMIC_HOURLY_DEC = 12.51;
 export const BONIFICATION_HOURS_MIN = 59;
 export const BONIFICATION_HOURS_MAX = 138;
-export const BONIFICATION_MIN_INCOME = 726.29;
-export const BONIFICATION_MAX_INCOME = 1698.78;
+export const BONIFICATION_MIN_INCOME = 738.09;
+export const BONIFICATION_MAX_INCOME = 1726.38;
 export const BONIFICATION_MAX_AMOUNT = 240.63;
 export const BONIFICATION_MAX_RATE_PERCENT = 37.7;
 
 /**
- * Conversions CNAF IT 2026-080 et barème CAF, calculées avec le SMIC du 1er janvier
- * (12,02 € × 59 h et × 138 h). Conservées pour expliquer l'écart avec le barème de juin.
+ * Conversions historiques conservées pour expliquer les écarts de barème :
+ * janvier (CNAF IT 2026-080) et juin (12,31 € × 59 h / 138 h).
  */
 export const BONIFICATION_MIN_INCOME_JAN = 709.18;
 export const BONIFICATION_MAX_INCOME_JAN = 1658.76;
+export const BONIFICATION_MIN_INCOME_JUN = 726.29;
+export const BONIFICATION_MAX_INCOME_JUN = 1698.78;
 export const SMIC_NET_CAF_APRIL = 1442.4;
 
 /**
  * Seuil étudiant / apprenti / élève stagiaire : 55 % du SMIC brut sur 169 h,
  * soit 78 % du SMIC net (R. 842-2 CSS, IT 2026-157).
- * Service-Public F33375 publie 1 144,21 € ; la CAF tronque à 1 144 € depuis juin 2026.
+ * Seuil de calcul (Service-Public F33375, condition stricte « dépasse ») :
+ * 1 162,80 € (vérifié le 1er décembre 2026).
+ * STUDENT_INCOME_THRESHOLD_CNAF_TRUNCATED documente seulement la pratique CAF
+ * d'arrondi à l'euro inférieur : ce n'est pas un seuil de calcul.
  */
-export const STUDENT_INCOME_THRESHOLD = 1144.21;
-export const STUDENT_INCOME_THRESHOLD_CNAF_TRUNCATED = 1144;
+export const STUDENT_INCOME_THRESHOLD = 1162.8;
+export const STUDENT_INCOME_THRESHOLD_CNAF_TRUNCATED = 1162;
 export const STUDENT_INCOME_THRESHOLD_JAN = 1117.26;
+export const STUDENT_INCOME_THRESHOLD_JUN = 1144.21;
+/** Dernière source consultée : 1er juillet 2026. Mise à jour décembre à confirmer. */
 export const STUDENT_INCOME_THRESHOLD_MAYOTTE_FROM_JULY = 867;
 
 export const FORFAIT_LOGEMENT = {
@@ -142,15 +151,15 @@ export const SOURCES = [
     org: "Service-Public",
     title: "Prime d'activité : salarié ou fonctionnaire",
     href: "https://www.service-public.fr/particuliers/vosdroits/F2882",
-    date: "1er juin 2026",
-    about: "Conditions, forfaits, formule, bonification à 726,29 € / 1 698,78 € / 240,63 € et démarches CAF / MSA.",
+    date: "1er décembre 2026",
+    about: "Conditions, forfaits, formule, bonification à 738,09 € / 1 726,38 € / 240,63 € et démarches CAF / MSA.",
   },
   {
     org: "Service-Public",
     title: "Prime d'activité : étudiant, stagiaire, apprenti",
     href: "https://www.service-public.fr/particuliers/vosdroits/F33375",
-    date: "1er juin 2026",
-    about: "Seuil de revenu d'activité 1 144,21 € et exclusion de la gratification de stage.",
+    date: "1er décembre 2026",
+    about: "Seuil de revenu d'activité 1 162,80 € et exclusion de la gratification de stage.",
   },
   {
     org: "Service-Public",
@@ -206,7 +215,7 @@ export const SOURCES = [
     title: "IT 2026-157 : seuil apprentis, étudiants et élèves stagiaires",
     href: "https://www.caf.fr/sites/default/files/medias/cnaf/Nous_connaitre/qui%20sommes%20nous/Textes%20de%20r%C3%A9f%C3%A9rence/Circulaires/2026/IT%202026-157.pdf",
     date: "2 juillet 2026",
-    about: "55 % du SMIC brut sur 169 h. Troncature à 1 144 € depuis juin 2026. Exception : conjoint et bénéficiaires de la PPA majorée. Mayotte : 867 € au 1er juillet 2026.",
+    about: "55 % du SMIC brut sur 169 h. Seuil de calcul Service-Public 1 162,80 € (décembre 2026). Troncature CAF documentée à part. Exception : conjoint et bénéficiaires de la PPA majorée. Mayotte : 867 € (source 1er juillet 2026, mise à jour décembre à confirmer).",
   },
   {
     org: "Ministère du Travail et des Solidarités",

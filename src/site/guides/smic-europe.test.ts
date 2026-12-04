@@ -262,8 +262,8 @@ describe("page pilier SMIC en Europe", () => {
     expect(andorra?.[2]).toContain("9,05");
     expect(andorra?.[2]).toContain("1 568,67");
     const monaco = table.rows.find((item) => item[0] === "Monaco");
-    expect(monaco?.[2]).toContain("12,31");
-    expect(monaco?.[2]).toContain("2 080,39");
+    expect(monaco?.[2]).toContain("12,51");
+    expect(monaco?.[2]).toContain("2 114,19");
     expect(monaco?.[2]).toMatch(/5\s*%/);
 
     const bosnia = table.rows.find((item) => item[0] === "Bosnie-Herzégovine");
@@ -404,6 +404,21 @@ describe("page pilier SMIC en Europe", () => {
       readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../app/smic-europe/page.tsx"), "utf8"),
     ).not.toContain("revalidate");
     expect(EUROPE_COUNTRIES.some((country) => country.slug === "allemagne")).toBe(true);
+  });
+
+  it("date le SMIC français courant au 1er décembre 2026 dans la FAQ et le tableau", () => {
+    const guide = getGuideBySlug(slug)!;
+    const blob = JSON.stringify(guide);
+    const table = buildMainTable();
+    const france = table.rows.find((row) => row[0] === "France");
+    expect(blob).toMatch(/depuis le 1er décembre 2026/);
+    expect(blob).not.toMatch(/12,51[^"]*depuis le 1er juin 2026/);
+    expect(blob).not.toMatch(/1 897,35[^"]*depuis le 1er juin 2026/);
+    expect(france?.[2]).toMatch(/12,51/);
+    expect(france?.[2]).toMatch(/1[\s\u00a0\u202f]897,35/);
+    expect(france?.[5]).toMatch(/1er décembre 2026/);
+    expect(france?.[3]).toMatch(/1[\s\u00a0\u202f]?867/);
+    expect(guide.includeFaqSchema).toBe(false);
   });
 
   it("distingue les barèmes nationaux vérifiés des équivalents Eurostat", () => {

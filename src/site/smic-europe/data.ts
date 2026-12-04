@@ -416,7 +416,7 @@ const COUNTRIES: EuropeCountry[] = [
     sourceUrl: "https://www.service-public.fr/particuliers/vosdroits/F2300",
     extraParagraphs: [
       `En France, le SMIC actuellement applicable est de ${SMIC_LABELS.hourlyGross} brut par heure, soit ${SMIC_LABELS.monthlyGross} brut par mois à 35 h, depuis le ${SMIC_EFFECTIVE_FROM_LABEL}. Le net mensuel indicatif publié par Service-Public est d'environ ${SMIC_LABELS.monthlyNet}.`,
-      `Eurostat publie ${formatEuroInt(1867)} brut par mois au ${EUROSTAT_PERIOD_LABEL}, soit le même barème arrondi à l'euro. La revalorisation du 1er juin 2026 est donc bien celle du semestre juillet 2026, pas l'ancien montant de janvier.`,
+      `Eurostat publie ${formatEuroInt(1867)} brut par mois au ${EUROSTAT_PERIOD_LABEL} : c'est le barème de juin 2026 arrondi à l'euro, propre à ce semestre statistique. Le barème national applicable depuis le ${SMIC_EFFECTIVE_FROM_LABEL} (${SMIC_LABELS.monthlyGross}) est distinct de cette série Eurostat.`,
     ],
   },
   {
@@ -675,15 +675,15 @@ const COUNTRIES: EuropeCountry[] = [
     inPhrase: "à Monaco",
     group: "other-europe",
     status: "national",
-    legalReference: "12,31 € brut / heure ; 2 080,39 € brut / mois (39 h / 169 h) + indemnité exceptionnelle de 5 %",
+    legalReference: "12,51 € brut / heure ; 2 114,19 € brut / mois (39 h / 169 h) + indemnité exceptionnelle de 5 %",
     typeLabel: "SMIC (circulaire) et indemnité exceptionnelle de 5 %",
-    referenceDateLabel: "1er juin 2026",
-    sourceName: "Journal de Monaco, circulaire n° 2026-7 du 26 mai 2026",
+    referenceDateLabel: "1er décembre 2026",
+    sourceName: "Journal de Monaco, circulaire n° 2026-16 du 26 novembre 2026",
     sourceUrl:
-      "https://journaldemonaco.gouv.mc/Journaux/2026/Journal-8802/Circulaire-n-2026-7-du-26-mai-2026-relative-au-S.M.I.C.-Salaire-Minimum-Interprofessionnel-de-Croissance-applicable-a-compter-du-1er-juin-2026",
+      "https://journaldemonaco.gouv.mc/fr/Journaux/2026/Journal-8828/Circulaire-n-2026-16-du-26-novembre-2026-relative-au-S.M.I.C.-Salaire-Minimum-Interprofessionnel-de-Croissance-applicable-a-compter-du-1er-decembre-2026",
     extraParagraphs: [
-      "Le SMIC Monaco applicable depuis le 1er juin 2026 est de 12,31 € brut par heure, soit 2 080,39 € brut par mois pour 39 heures hebdomadaires (169 heures par mois).",
-      "Ces montants figurent dans la circulaire n° 2026-7 du 26 mai 2026, publiée au Journal de Monaco n° 8802. Ils reprennent le taux de la région économique voisine visée par la loi n° 739. Le salaire minimum Monaco ne se lit pas comme le SMIC français à 35 heures : la durée de référence monégasque est de 39 heures. En outre, l'arrêté ministériel n° 63-131 prévoit que les rémunérations minimales doivent être majorées d'une indemnité exceptionnelle de 5 %, non soumise aux cotisations sociales ni à la législation sur les accidents du travail. Eurostat ne publie pas Monaco dans earn_mw_cur 2026-S2.",
+      "Le SMIC Monaco applicable depuis le 1er décembre 2026 est de 12,51 € brut par heure, soit 2 114,19 € brut par mois pour 39 heures hebdomadaires (169 heures par mois).",
+      "Ces montants figurent dans la circulaire n° 2026-16 du 26 novembre 2026, publiée au Journal de Monaco n° 8828. Ils reprennent le taux de la région économique voisine visée par la loi n° 739. Le salaire minimum Monaco ne se lit pas comme le SMIC français à 35 heures : la durée de référence monégasque est de 39 heures. En outre, l'arrêté ministériel n° 63-131 prévoit que les rémunérations minimales doivent être majorées d'une indemnité exceptionnelle de 5 %, non soumise aux cotisations sociales ni à la législation sur les accidents du travail. Eurostat ne publie pas Monaco dans earn_mw_cur 2026-S2.",
     ],
   },
   {

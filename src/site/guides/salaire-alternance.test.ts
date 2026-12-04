@@ -89,11 +89,11 @@ describe("page pilier salaire en alternance", () => {
     expect(guide.description).toBe(ALTERNANCE_META_DESCRIPTION);
     expect(guide.breadcrumbLabel).toBe("Salaire alternance");
     expect(guide.publishedAt).toBe("2026-09-13");
-    expect(guide.updatedAt).toBe("2026-09-13");
+    expect(guide.updatedAt).toBe("2026-12-04");
     expect(guide.faq.length).toBeGreaterThanOrEqual(10);
     expect(guide.faq.length).toBeLessThanOrEqual(15);
-    expect(JSON.stringify(guide)).toContain("802,82");
-    expect(JSON.stringify(guide)).toContain("1\u00a0867,02");
+    expect(JSON.stringify(guide)).toContain("815,86");
+    expect(JSON.stringify(guide)).toContain("1\u00a0897,35");
     expect(JSON.stringify(guide)).not.toContain("\u2014");
     expect(JSON.stringify(guide).toLowerCase()).not.toContain("localhost");
 
@@ -108,7 +108,7 @@ describe("page pilier salaire en alternance", () => {
     expect(webpage?.["@id"]).toBe(`https://www.brut-vers-net.fr${path}#webpage`);
     expect(article?.headline).toBe(ALTERNANCE_H1);
     expect(article?.datePublished).toContain("2026-09-13");
-    expect(article?.dateModified).toContain("2026-09-13");
+    expect(article?.dateModified).toContain("2026-12-04");
     expect(faq).toBeTruthy();
     expect(breadcrumb.itemListElement.map((item) => item.name)).toEqual([
       "Accueil",

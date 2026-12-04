@@ -64,6 +64,7 @@ export {
   SICK_LEAVE_UPDATED_AT,
   SICK_LEAVE_UPDATED_AT_LABEL,
   CURRENT_IJSS_BAREME_JULY_2026,
+  IJSS_BAREME_FROM_JANUARY_2027,
   formatEuro,
   formatEuroApprox,
   buildSickLeaveCopySummary,

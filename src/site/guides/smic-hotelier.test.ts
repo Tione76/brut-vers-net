@@ -110,7 +110,7 @@ describe("page pilier SMIC hôtelier", () => {
     expect(String(webpage?.description)).not.toMatch(/20\d{2}/);
     expect(article?.headline).toBe(SMIC_HOTELIER_H1);
     expect(article?.datePublished).toContain("2026-09-28");
-    expect(article?.dateModified).toContain("2026-09-28");
+    expect(article?.dateModified).toContain("2026-12-04");
     expect(graph.filter((node) => node["@type"] === "Person")).toHaveLength(1);
     expect(graph.filter((node) => node["@type"] === "Organization")).toHaveLength(1);
     expect(breadcrumb.itemListElement.map((item) => item.name)).toEqual([

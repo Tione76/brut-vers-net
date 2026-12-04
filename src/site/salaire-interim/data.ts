@@ -15,6 +15,10 @@ import {
 export const INTERIM_PATH = "/salaire-interim-calcul-brut-net";
 export const INTERIM_SLUG = "salaire-interim-calcul-brut-net";
 export const INTERIM_DEFAULT_MISSION_GROSS = 1000;
+/** Saisie par défaut du calculateur (virgule française), alignée sur SMIC_CURRENT. */
+export const INTERIM_DEFAULT_HOURLY_DISPLAY = SMIC_CURRENT.hourlyGross
+  .toFixed(2)
+  .replace(".", ",");
 
 export const INTERIM_PUBLISHED_AT = "2026-09-18";
 export const INTERIM_UPDATED_AT = "2026-09-18";

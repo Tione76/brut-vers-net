@@ -785,7 +785,7 @@ export const calculIjssArretMaladieGuide: Guide = {
       },
       {
         type: "paragraph",
-        text: "Périmètre du moteur : IJSS maladie du salarié mensualisé du privé (régime général), sans complément employeur. Seuls les arrêts débutant à compter du 1er juillet 2026 sont simulés, avec le plafond Ameli de 2 613,83 € et l'IJ maximale publiée de 42,97 €.",
+        text: "Périmètre du moteur : IJSS maladie du salarié mensualisé du privé (régime général), sans complément employeur. Les arrêts débutant à compter du 1er juillet 2026 sont simulés. Jusqu'au 31 décembre 2026, le plafond Ameli est de 2 613,83 € (IJ max 42,97 €). À compter du 1er janvier 2027, il passe à 2 656,29 € (IJ max 43,67 €).",
       },
       {
         type: "list",

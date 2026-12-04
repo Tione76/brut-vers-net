@@ -5,7 +5,7 @@
  * Arrondi : chaque composante monétaire est arrondie au centime
  * (même convention que le calculateur d'heures supplémentaires).
  * À 35 h, lorsque le SMIC s'impose, le brut mensuel officiel publié
- * est retenu à la place de 12,31 × 151,67 (écart d'arrondi).
+ * est retenu à la place de horaire × 151,67 (écart d'arrondi).
  */
 
 import { roundCent } from "@/site/salary-calculator/conversions";
@@ -30,11 +30,18 @@ export const HCR_OT_RATE_36_TO_39 = 0.1;
 export const HCR_OT_RATE_40_TO_43 = 0.2;
 export const HCR_OT_RATE_FROM_44 = 0.5;
 
-/** Minimum garanti (repas HCR), même arrêté que le SMIC du 1er juin 2026. */
-export const MINIMUM_GARANTI = 4.35;
+/**
+ * Minimum garanti (repas / avantages en nature), décret n° 2026-1082 du 25 novembre 2026.
+ * Valeur de référence pour la nourriture lorsque le supplétif du code du travail s'applique
+ * (art. D. 3231-10 / valorisation à un MG).
+ */
+export const MINIMUM_GARANTI = 4.39;
 
-/** SMIC horaire brut à Mayotte, arrêté du 22 mai 2026. */
-export const MAYOTTE_SMIC_HOURLY = 9.56;
+/** SMIC horaire brut à Mayotte, décret n° 2026-1082 (1er décembre 2026). */
+export const MAYOTTE_SMIC_HOURLY = 9.71;
+
+/** SMIC mensuel brut à Mayotte à 35 h, montant officiel publié (1 472,68 €). */
+export const MAYOTTE_SMIC_MONTHLY = 1472.68;
 
 export type HcrLevel = 1 | 2 | 3 | 4 | 5;
 export type HcrEchelon = 1 | 2 | 3;
@@ -95,7 +102,7 @@ export function isCaughtBySmic(
 
 /**
  * Brut mensuel de base à 35 h.
- * Si le SMIC s'impose, on retient le montant mensuel officiel (1 867,02 €),
+ * Si le SMIC s'impose, on retient le montant mensuel officiel (SMIC_CURRENT),
  * et non le produit horaire × 151,67 h.
  */
 export function monthlyBaseAt35h(

@@ -27,7 +27,7 @@ import {
   SMIC_EUROPE_UPDATED_AT,
   SMIC_EUROPE_UPDATED_AT_LABEL,
 } from "@/site/smic-europe";
-import { SMIC_LABELS } from "@/site/smic/data";
+import { SMIC_EFFECTIVE_FROM_LABEL, SMIC_LABELS } from "@/site/smic/data";
 import {
   LU_MIN_WAGE_LABELS as LU_L,
   LU_SSM_CURRENT_FROM_LABEL,
@@ -130,7 +130,7 @@ export const smicEuropeGuide: Guide = {
           type: "callout",
           variant: "warning",
           paragraphs: [
-            "L'équivalent Eurostat n'est pas forcément le montant imprimé sur le bulletin national. Pour la France, le barème légal au 1er juin 2026 reste le SMIC horaire et mensuel du site ; Eurostat arrondit le mensuel à l'euro.",
+            `L'équivalent Eurostat n'est pas forcément le montant imprimé sur le bulletin national. Pour la France, le barème légal depuis le ${SMIC_EFFECTIVE_FROM_LABEL} reste le SMIC horaire et mensuel du site (${SMIC_LABELS.hourlyGross} / ${SMIC_LABELS.monthlyGross}) ; Eurostat publie 1 867 € au 1er juillet 2026, soit le barème de juin arrondi à l'euro.`,
           ],
         },
       ],
@@ -339,7 +339,7 @@ export const smicEuropeGuide: Guide = {
     },
     {
       question: `Quel est le SMIC en France en ${SMIC_EUROPE_EDITORIAL_YEAR} ?`,
-      answer: `Le SMIC actuellement applicable est de ${SMIC_LABELS.hourlyGross} brut par heure, soit ${SMIC_LABELS.monthlyGross} brut par mois à 35 h, depuis le 1er juin 2026. Eurostat publie 1 867 € brut par mois au 1er juillet 2026.`,
+      answer: `Le SMIC actuellement applicable est de ${SMIC_LABELS.hourlyGross} brut par heure, soit ${SMIC_LABELS.monthlyGross} brut par mois à 35 h, depuis le ${SMIC_EFFECTIVE_FROM_LABEL}. Eurostat publie 1 867 € brut par mois au 1er juillet 2026.`,
     },
   ],
   conclusion: {
@@ -383,7 +383,7 @@ export const smicEuropeGuide: Guide = {
           "Royaume-Uni : GOV.UK, National Living Wage au 1er avril 2026 ; hors earn_mw_cur 2026-S2.",
           "Suisse : pas de minimum fédéral (Eurostat) ; minima cantonaux rappelés sans inventer un SMIC national.",
           "Andorre : Govern d'Andorra, revalorisation extraordinaire du 1er juillet 2026 (9,05 € / h ; 1 568,67 € / mois).",
-          "Monaco : Journal de Monaco, circulaire n° 2026-7 du 26 mai 2026 (12,31 € / h ; 2 080,39 € / mois à 39 h), plus indemnité exceptionnelle de 5 %.",
+          "Monaco : Journal de Monaco, circulaire n° 2026-16 du 26 novembre 2026 (12,51 € / h ; 2 114,19 € / mois à 39 h), plus indemnité exceptionnelle de 5 %.",
           "Arménie : ARLIS, loi HO-501-N (75 000 AMD / mois depuis le 1er janvier 2023, toujours en vigueur en 2026).",
           "Azerbaïdjan : décret présidentiel du 23 décembre 2024 (400 AZN / mois depuis le 1er janvier 2025).",
           "Biélorussie : ministère du Travail, 858 BYN / mois depuis le 1er janvier 2026.",
@@ -417,8 +417,8 @@ export const smicEuropeGuide: Guide = {
         type: "internal-link",
         variant: "guide",
         intro: "Monaco :",
-        label: "Journal de Monaco, circulaire n° 2026-7 du 26 mai 2026",
-        href: "https://journaldemonaco.gouv.mc/Journaux/2026/Journal-8802/Circulaire-n-2026-7-du-26-mai-2026-relative-au-S.M.I.C.-Salaire-Minimum-Interprofessionnel-de-Croissance-applicable-a-compter-du-1er-juin-2026",
+        label: "Journal de Monaco, circulaire n° 2026-16 du 26 novembre 2026",
+        href: "https://journaldemonaco.gouv.mc/fr/Journaux/2026/Journal-8828/Circulaire-n-2026-16-du-26-novembre-2026-relative-au-S.M.I.C.-Salaire-Minimum-Interprofessionnel-de-Croissance-applicable-a-compter-du-1er-decembre-2026",
       },
       {
         type: "internal-link",

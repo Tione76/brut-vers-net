@@ -88,7 +88,7 @@ describe("sick-leave IJSS formula", () => {
   it("sélectionne le barème selon la date de début", () => {
     expect(selectIjssBareme("2026-06-15")).toBeNull();
     expect(selectIjssBareme("2026-07-01")?.maxDailyIjssGross).toBe(42.97);
-    expect(IJSS_BAREMES.length).toBe(1);
+    expect(IJSS_BAREMES.length).toBe(2);
   });
 
   it("estime le net IJSS avant PAS (CSG 6,2 % + CRDS 0,5 %)", () => {
@@ -97,15 +97,21 @@ describe("sick-leave IJSS formula", () => {
 });
 
 describe("sick-leave barèmes IJSS documentés", () => {
-  it("ne conserve que le barème publié à compter du 1er juillet 2026", () => {
-    expect(IJSS_BAREMES).toHaveLength(1);
+  it("conserve les barèmes Ameli juillet-décembre 2026 et janvier 2027+", () => {
+    expect(IJSS_BAREMES).toHaveLength(2);
     const july = IJSS_BAREMES[0]!;
     expect(july.effectiveFrom).toBe("2026-07-01");
-    expect(july.effectiveTo).toBeNull();
+    expect(july.effectiveTo).toBe("2026-12-31");
     expect(july.smicMultiplier).toBe(IJSS_SMIC_MULTIPLIER);
     expect(july.monthlyCeiling).toBe(2613.83);
     expect(july.maxDailyIjssGross).toBe(42.97);
     expect(july.smicMonthlyReference).toBe(1867.02);
+    const jan2027 = IJSS_BAREMES[1]!;
+    expect(jan2027.effectiveFrom).toBe("2027-01-01");
+    expect(jan2027.effectiveTo).toBeNull();
+    expect(jan2027.monthlyCeiling).toBe(2656.29);
+    expect(jan2027.maxDailyIjssGross).toBe(43.67);
+    expect(jan2027.smicMonthlyReference).toBe(1897.35);
   });
 
   it("n'associe jamais juin 2026 à un plafond simulé (2 522,52 € ou 2 552,24 €)", () => {
@@ -165,6 +171,30 @@ describe("sick-leave barèmes IJSS documentés", () => {
     );
     expect(atCeiling.dailyIjssGross).toBe(42.96);
     expect(atCeiling.dailyIjssGross).toBeLessThanOrEqual(42.97);
+  });
+
+  it("garde le plafond de juin pour un arrêt débutant le 31 décembre 2026", () => {
+    const bareme = selectIjssBareme("2026-12-31")!;
+    expect(bareme.monthlyCeiling).toBe(2613.83);
+    expect(bareme.maxDailyIjssGross).toBe(42.97);
+    expect(bareme.smicMonthlyReference).toBe(1867.02);
+  });
+
+  it("passe au plafond décembre pour un arrêt débutant le 1er janvier 2027", () => {
+    const bareme = selectIjssBareme("2027-01-01")!;
+    expect(bareme.monthlyCeiling).toBe(2656.29);
+    expect(bareme.maxDailyIjssGross).toBe(43.67);
+    expect(bareme.smicMonthlyReference).toBe(1897.35);
+
+    const underCeiling = computeDailyIjssGross([2000, 2000, 2000], bareme);
+    expect(underCeiling.ceilingApplied).toBe(false);
+    expect(underCeiling.dailyIjssGross).toBe(truncateCent((2000 * 3) / 91.25 / 2));
+
+    const atCeiling = computeDailyIjssGross(
+      [2656.29, 2656.29, 2656.29],
+      bareme,
+    );
+    expect(atCeiling.dailyIjssGross).toBeLessThanOrEqual(43.67);
   });
 
   it("produit les mêmes IJSS sur les deux calculateurs (mode IJSS seules)", () => {

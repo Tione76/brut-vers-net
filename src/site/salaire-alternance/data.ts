@@ -17,11 +17,11 @@ import {
 export const ALTERNANCE_EDITORIAL_YEAR = 2026;
 
 export const ALTERNANCE_PUBLISHED_AT = "2026-09-13";
-export const ALTERNANCE_UPDATED_AT = "2026-09-13";
-export const ALTERNANCE_UPDATED_AT_LABEL = "13 septembre 2026";
+export const ALTERNANCE_UPDATED_AT = "2026-12-04";
+export const ALTERNANCE_UPDATED_AT_LABEL = "4 décembre 2026";
 
-export const ALTERNANCE_SOURCES_VERIFIED_AT = "2026-09-13";
-export const ALTERNANCE_SOURCES_VERIFIED_AT_LABEL = "13 septembre 2026";
+export const ALTERNANCE_SOURCES_VERIFIED_AT = "2026-12-04";
+export const ALTERNANCE_SOURCES_VERIFIED_AT_LABEL = "4 décembre 2026";
 
 export const ALTERNANCE_SMIC_MONTHLY_GROSS = SMIC_CURRENT.monthlyGross;
 export const ALTERNANCE_SMIC_HOURLY_GROSS = SMIC_CURRENT.hourlyGross;
@@ -73,17 +73,17 @@ export const APPRENTICESHIP_RATES: Record<
 };
 
 /**
- * Montants bruts mensuels minimums affichés par Service-Public
- * (fiche contrat d'apprentissage, vérifiée le 13 septembre 2026),
- * avec SMIC mensuel brut 1 867,02 €.
+ * Montants bruts mensuels minimums (SMIC × taux, arrondis au centime),
+ * sur la base du SMIC mensuel brut 1 897,35 € au 1er décembre 2026.
+ * Contrôles Service-Public : 27 % = 512,28 € ; 43 % = 815,86 € ; 53 % = 1 005,60 €.
  */
 export const APPRENTICESHIP_AMOUNTS: Record<
   ApprenticeshipYear,
   Record<ApprenticeshipAgeBand, number>
 > = {
-  1: { "16-17": 504.09, "18-20": 802.82, "21-25": 989.52, "26+": 1867.02 },
-  2: { "16-17": 728.14, "18-20": 952.18, "21-25": 1138.88, "26+": 1867.02 },
-  3: { "16-17": 1026.86, "18-20": 1250.9, "21-25": 1456.27, "26+": 1867.02 },
+  1: { "16-17": 512.28, "18-20": 815.86, "21-25": 1005.6, "26+": 1897.35 },
+  2: { "16-17": 739.97, "18-20": 967.65, "21-25": 1157.38, "26+": 1897.35 },
+  3: { "16-17": 1043.54, "18-20": 1271.22, "21-25": 1479.93, "26+": 1897.35 },
 };
 
 export const APPRENTICESHIP_AGE_BAND_LABELS: Record<ApprenticeshipAgeBand, string> = {
@@ -121,7 +121,7 @@ export const PROFESSIONNALISATION_RATES: Record<
 };
 
 /**
- * Montants bruts mensuels minimums Service-Public (fiche contrat de professionnalisation).
+ * Montants bruts mensuels minimums (SMIC × taux, arrondis au centime).
  * À 26 ans et plus : SMIC, ou 85 % du salaire minimum conventionnel si plus favorable.
  */
 export const PROFESSIONNALISATION_AMOUNTS: Record<
@@ -129,21 +129,21 @@ export const PROFESSIONNALISATION_AMOUNTS: Record<
   Record<ProfessionnalisationQualification, { rateLabel: string; amount: number }>
 > = {
   "under-21": {
-    "below-bac-pro": { rateLabel: "55 % du SMIC", amount: 1026.86 },
-    "bac-pro-or-equivalent": { rateLabel: "65 % du SMIC", amount: 1213.57 },
+    "below-bac-pro": { rateLabel: "55 % du SMIC", amount: 1043.54 },
+    "bac-pro-or-equivalent": { rateLabel: "65 % du SMIC", amount: 1233.28 },
   },
   "21-25": {
-    "below-bac-pro": { rateLabel: "70 % du SMIC", amount: 1306.92 },
-    "bac-pro-or-equivalent": { rateLabel: "80 % du SMIC", amount: 1493.62 },
+    "below-bac-pro": { rateLabel: "70 % du SMIC", amount: 1328.15 },
+    "bac-pro-or-equivalent": { rateLabel: "80 % du SMIC", amount: 1517.88 },
   },
   "26+": {
     "below-bac-pro": {
       rateLabel: "100 % du SMIC (ou 85 % du SMC si plus favorable)",
-      amount: 1867.02,
+      amount: 1897.35,
     },
     "bac-pro-or-equivalent": {
       rateLabel: "100 % du SMIC (ou 85 % du SMC si plus favorable)",
-      amount: 1867.02,
+      amount: 1897.35,
     },
   },
 };

@@ -14,6 +14,8 @@ import {
   HCR_BASE_MONTHLY_HOURS,
   HCR_MONTHLY_HOURS_AT_39,
   HCR_MONTHLY_OT_HOURS,
+  MAYOTTE_SMIC_HOURLY,
+  MAYOTTE_SMIC_MONTHLY,
   MINIMUM_GARANTI,
 } from "./engine";
 
@@ -23,11 +25,11 @@ export const SMIC_HOTELIER_SLUG = "smic-hotelier";
 export const SMIC_HOTELIER_EDITORIAL_YEAR = 2026;
 
 export const SMIC_HOTELIER_PUBLISHED_AT = "2026-09-28";
-export const SMIC_HOTELIER_UPDATED_AT = "2026-09-28";
-export const SMIC_HOTELIER_UPDATED_AT_LABEL = "28 septembre 2026";
+export const SMIC_HOTELIER_UPDATED_AT = "2026-12-04";
+export const SMIC_HOTELIER_UPDATED_AT_LABEL = "4 décembre 2026";
 
-export const SMIC_HOTELIER_SOURCES_VERIFIED_AT = "2026-09-28";
-export const SMIC_HOTELIER_SOURCES_VERIFIED_AT_LABEL = "28 septembre 2026";
+export const SMIC_HOTELIER_SOURCES_VERIFIED_AT = "2026-12-04";
+export const SMIC_HOTELIER_SOURCES_VERIFIED_AT_LABEL = "4 décembre 2026";
 
 export const SMIC_HOTELIER_SMIC_EFFECTIVE_FROM = SMIC_EFFECTIVE_FROM;
 export const SMIC_HOTELIER_SMIC_EFFECTIVE_FROM_LABEL = SMIC_EFFECTIVE_FROM_LABEL;
@@ -71,6 +73,8 @@ export const SMIC_HOTELIER_LABELS = {
   smicMonthly39h: formatHcrEuro(HCR_EXAMPLE_SMIC_FLOOR.monthlyGross39h),
   smicOvertime39h: formatHcrEuro(HCR_EXAMPLE_SMIC_FLOOR.overtimeGross39h),
   minimumGaranti: formatHcrEuro(MINIMUM_GARANTI),
+  mayotteHourly: formatHcrEuro(MAYOTTE_SMIC_HOURLY),
+  mayotteMonthly35h: formatHcrEuro(MAYOTTE_SMIC_MONTHLY),
   baseHours: formatHcrHours(HCR_BASE_MONTHLY_HOURS),
   overtimeHoursExact: formatHcrHours(HCR_MONTHLY_OT_HOURS),
   hoursAt39: formatHcrHours(HCR_MONTHLY_HOURS_AT_39, 0),
@@ -95,6 +99,11 @@ export const SMIC_HOTELIER_LABELS = {
 export const SMIC_HOTELIER_FRESHNESS_LINE = `SMIC applicable depuis le ${SMIC_HOTELIER_SMIC_EFFECTIVE_FROM_LABEL}. Grille HCR de l'avenant n° 33 applicable depuis le ${HCR_GRID_EFFECTIVE_FROM_LABEL}. Vérifié le ${SMIC_HOTELIER_SOURCES_VERIFIED_AT_LABEL}.`;
 
 export const SMIC_HOTELIER_SOURCES = {
+  decretSmicDecembre2026: {
+    label: "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance",
+    org: "Légifrance (Journal officiel)",
+    href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987",
+  },
   arreteSmicJuin2026: {
     label: "Arrêté du 22 mai 2026 relatif au relèvement du salaire minimum de croissance",
     org: "Légifrance (JO du 24 mai 2026)",
@@ -144,6 +153,11 @@ export const SMIC_HOTELIER_SOURCES = {
     label: "Avantage nourriture : nouvelle valeur au 1er juin 2026",
     org: "UMIH",
     href: "https://www.umih.fr/medias/news/avantage-nourriture-nouvelle-valeur-au-1er-juin-2026.html",
+  },
+  codeTravailNourriture: {
+    label: "Code du travail : article D. 3231-10 (valorisation de la nourriture)",
+    org: "Légifrance",
+    href: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018533866",
   },
   urssafAvantages: {
     label: "Avantages en nature",

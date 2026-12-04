@@ -151,11 +151,11 @@ export const primeActiviteGuide: Guide = {
           blocks: [
             {
               type: "paragraph",
-              text: `Oui, à partir de 18 ans, si votre revenu d'activité dépasse ${STUDENT_INCOME_THRESHOLD.toLocaleString("fr-FR")} € par mois, ou si vous assumez seul la charge d'un ou plusieurs enfants. Service-Public a confirmé ce seuil le 1er juin 2026.`,
+              text: `Oui, à partir de 18 ans, si votre revenu d'activité dépasse ${STUDENT_INCOME_THRESHOLD.toLocaleString("fr-FR")} € par mois (seuil Service-Public, condition stricte), ou si vous assumez seul la charge d'un ou plusieurs enfants. Service-Public a confirmé ce seuil le 1er décembre 2026.`,
             },
             {
               type: "paragraph",
-              text: `La CAF retient ${STUDENT_INCOME_THRESHOLD_CNAF_TRUNCATED.toLocaleString("fr-FR")} € : elle compare le salaire après arrondi à l'euro inférieur. Le revenu doit atteindre ce niveau chacun des trois mois du trimestre. La gratification de stage ne compte pas ; le salaire d'apprentissage, lui, compte. Cette condition de revenu minimum ne s'applique pas au conjoint ni aux bénéficiaires de la prime d'activité majorée.`,
+              text: `Ce seuil de calcul reste ${STUDENT_INCOME_THRESHOLD.toLocaleString("fr-FR")} €. La CAF compare souvent le salaire après arrondi à l'euro inférieur (${STUDENT_INCOME_THRESHOLD_CNAF_TRUNCATED.toLocaleString("fr-FR")} €) : ce chiffre tronqué décrit une pratique de caisse, il ne remplace pas le seuil Service-Public. Le revenu doit dépasser le seuil chacun des trois mois du trimestre. La gratification de stage ne compte pas ; le salaire d'apprentissage, lui, compte. Cette condition de revenu minimum ne s'applique pas au conjoint ni aux bénéficiaires de la prime d'activité majorée.`,
             },
             {
               type: "internal-link",
@@ -227,7 +227,7 @@ export const primeActiviteGuide: Guide = {
       blocks: [
         {
           type: "paragraph",
-          text: "À 1 200 €, 1 500 € ou 1 800 € de montant net social, le montant versé n'est pas un pourcentage du salaire. Il dépend du foyer, du logement et d'une bonification qui augmente jusqu'à 1 698,78 € de revenu d'activité, puis reste plafonnée à 240,63 €.",
+          text: "À 1 200 €, 1 500 € ou 1 800 € de montant net social, le montant versé n'est pas un pourcentage du salaire. Il dépend du foyer, du logement et d'une bonification qui augmente jusqu'à 1 726,38 € de revenu d'activité, puis reste plafonnée à 240,63 €.",
         },
         {
           type: "table",
@@ -237,7 +237,7 @@ export const primeActiviteGuide: Guide = {
           rows: [
             [
               "1\u00a0200\u00a0€",
-              "Au-dessus du seuil étudiant ou apprenti (1 144,21 €) et du seuil d'ouverture de la bonification (726,29 €). La bonification n'a pas encore atteint 240,63 €. Sans autre ressource, un droit reste souvent possible. Une aide au logement ajoute 76,59 € aux ressources.",
+              "Au-dessus du seuil étudiant ou apprenti (1 162,80 €) et du seuil d'ouverture de la bonification (738,09 €). La bonification n'a pas encore atteint 240,63 €. Sans autre ressource, un droit reste souvent possible. Une aide au logement ajoute 76,59 € aux ressources.",
             ],
             [
               "1\u00a0400\u00a0€",
@@ -245,15 +245,15 @@ export const primeActiviteGuide: Guide = {
             ],
             [
               "1\u00a0500\u00a0€",
-              "Toujours sous le palier de bonification maximale (1 698,78 €). Le complément individuel n'est donc pas encore au maximum. C'est un niveau où une personne seule peut encore être éligible, et où un second revenu dans le foyer pèse beaucoup.",
+              "Toujours sous le palier de bonification maximale (1 726,38 €). Le complément individuel n'est donc pas encore au maximum. C'est un niveau où une personne seule peut encore être éligible, et où un second revenu dans le foyer pèse beaucoup.",
             ],
             [
               "1\u00a0600\u00a0€",
-              "Encore sous 1 698,78 € : la bonification monte encore un peu si le revenu d'activité augmente. Au-delà, ce n'est plus le cas. APL, logement gratuit ou revenus du conjoint restent décisifs.",
+              "Encore sous 1 726,38 € : la bonification monte encore un peu si le revenu d'activité augmente. Au-delà, ce n'est plus le cas. APL, logement gratuit ou revenus du conjoint restent décisifs.",
             ],
             [
               "1\u00a0800\u00a0€",
-              "Au-dessus de 1 698,78 € : la bonification est déjà au maximum (240,63 €) et ne progresse plus. Les ressources du foyer, elles, continuent d'augmenter, donc le montant versé a tendance à baisser.",
+              "Au-dessus de 1 726,38 € : la bonification est déjà au maximum (240,63 €) et ne progresse plus. Les ressources du foyer, elles, continuent d'augmenter, donc le montant versé a tendance à baisser.",
             ],
             [
               "2\u00a0000\u00a0€",
@@ -309,7 +309,7 @@ export const primeActiviteGuide: Guide = {
             {
               title: "Les bonifications individuelles",
               description:
-                "Chaque personne du foyer qui travaille peut recevoir ce complément. En dessous de 726,29 € de revenu d'activité moyen, il est nul. Entre 726,29 € et 1 698,78 €, il augmente progressivement jusqu'à 240,63 €. Au-delà, il reste à 240,63 € : un salaire plus élevé n'augmente plus ce complément, mais continue d'être compté dans les ressources.",
+                "Chaque personne du foyer qui travaille peut recevoir ce complément. En dessous de 738,09 € de revenu d'activité moyen, il est nul. Entre 738,09 € et 1 726,38 €, il augmente progressivement jusqu'à 240,63 €. Au-delà, il reste à 240,63 € : un salaire plus élevé n'augmente plus ce complément, mais continue d'être compté dans les ressources.",
             },
             {
               title: "Les ressources du foyer",
@@ -320,13 +320,13 @@ export const primeActiviteGuide: Guide = {
         },
         {
           type: "paragraph",
-          text: "Une partie des revenus d'activité est donc ajoutée (59,85 % plus, le cas échéant, la bonification), puis l'ensemble des ressources du foyer est retranché. C'est pour cela qu'un salaire plus élevé n'augmente pas forcément la prime : passé 1 698,78 €, la bonification ne monte plus, alors que les ressources, elles, continuent de monter.",
+          text: "Une partie des revenus d'activité est donc ajoutée (59,85 % plus, le cas échéant, la bonification), puis l'ensemble des ressources du foyer est retranché. C'est pour cela qu'un salaire plus élevé n'augmente pas forcément la prime : passé 1 726,38 €, la bonification ne monte plus, alors que les ressources, elles, continuent de monter.",
         },
         {
           type: "callout",
           variant: "legal",
           paragraphs: [
-            "Seuils et montant maximal : Service-Public, fiche vérifiée le 1er juin 2026, et article D. 843-2 du code de la sécurité sociale. Le barème professionnel CAF affiche encore 709,18 € et 1 658,76 €, calculés avec le SMIC de janvier. La règle applicable suit le SMIC horaire en vigueur, soit 12,31 € depuis le 1er juin 2026.",
+            "Seuils et montant maximal : Service-Public, fiche vérifiée le 1er décembre 2026, et article D. 843-2 du code de la sécurité sociale. Le barème professionnel CAF affiche encore 709,18 € et 1 658,76 €, calculés avec le SMIC de janvier. La règle applicable suit le SMIC horaire en vigueur, soit 12,51 € depuis le 1er décembre 2026.",
           ],
         },
       ],
@@ -342,7 +342,7 @@ export const primeActiviteGuide: Guide = {
         {
           type: "table",
           caption:
-            "Montants forfaitaires de la prime d'activité. Source : Service-Public, fiche vérifiée le 1er juin 2026. Barème issu du décret n° 2026-222 du 30 mars 2026.",
+            "Montants forfaitaires de la prime d'activité. Source : Service-Public, fiche vérifiée le 1er décembre 2026. Barème issu du décret n° 2026-222 du 30 mars 2026.",
           headers: [
             "Enfants ou personnes à charge",
             "Vous vivez seul",
@@ -356,11 +356,11 @@ export const primeActiviteGuide: Guide = {
         },
         {
           type: "paragraph",
-          text: "Un couple avec un seul salaire n'est pas traité comme une personne seule. Le forfait de base passe, sans enfant, de 638,28 € à 957,42 €, mais les ressources prises en compte sont celles des deux membres du foyer. Une seule bonification peut s'ouvrir, celle de la personne qui travaille, si son revenu dépasse 726,29 €.",
+          text: "Un couple avec un seul salaire n'est pas traité comme une personne seule. Le forfait de base passe, sans enfant, de 638,28 € à 957,42 €, mais les ressources prises en compte sont celles des deux membres du foyer. Une seule bonification peut s'ouvrir, celle de la personne qui travaille, si son revenu dépasse 738,09 €.",
         },
         {
           type: "paragraph",
-          text: "Un couple avec deux salaires peut ouvrir deux bonifications, une par personne qui dépasse 726,29 €. Les deux revenus d'activité sont toutefois ajoutés aux ressources. Selon les montants, le second salaire peut donc augmenter la prime, ou la réduire.",
+          text: "Un couple avec deux salaires peut ouvrir deux bonifications, une par personne qui dépasse 738,09 €. Les deux revenus d'activité sont toutefois ajoutés aux ressources. Selon les montants, le second salaire peut donc augmenter la prime, ou la réduire.",
         },
         {
           type: "paragraph",
@@ -396,7 +396,7 @@ export const primeActiviteGuide: Guide = {
         },
         {
           type: "paragraph",
-          text: "La bonification maximale est atteinte à 1 698,78 € de revenu d'activité (Service-Public, 1er juin 2026). Un salarié au SMIC à temps plein se situe en principe sous ce palier, donc encore dans la partie où la bonification peut augmenter. À temps partiel, seul le montant net social réellement perçu compte : un mi-temps au SMIC n'est pas traité comme un temps plein.",
+          text: "La bonification maximale est atteinte à 1 726,38 € de revenu d'activité (Service-Public, 1er décembre 2026). Un salarié au SMIC à temps plein se situe en principe sous ce palier, donc encore dans la partie où la bonification peut augmenter. À temps partiel, seul le montant net social réellement perçu compte : un mi-temps au SMIC n'est pas traité comme un temps plein.",
         },
         {
           type: "internal-link",
@@ -425,7 +425,7 @@ export const primeActiviteGuide: Guide = {
         {
           type: "list",
           items: [
-            "La bonification atteint son maximum à 1 698,78 € de revenu d'activité (1,15 SMIC), au lieu d'environ 1 SMIC auparavant.",
+            "La bonification atteint son maximum à 1 726,38 € de revenu d'activité (1,15 SMIC), au lieu d'environ 1 SMIC auparavant.",
             "Son montant maximal est fixé à 37,70 % du forfait de base, soit 240,63 €.",
             "Le plafond de ressources est relevé, ce qui peut faire entrer de nouveaux foyers.",
             "Aucune démarche spécifique n'est demandée aux allocataires déjà en paiement : le nouveau calcul s'applique au renouvellement du trimestre.",
@@ -575,7 +575,7 @@ export const primeActiviteGuide: Guide = {
           blocks: [
             {
               type: "paragraph",
-              text: `Le seuil est ${STUDENT_INCOME_THRESHOLD.toLocaleString("fr-FR")} € par mois (Service-Public). La CAF retient ${STUDENT_INCOME_THRESHOLD_CNAF_TRUNCATED.toLocaleString("fr-FR")} € après arrondi, chacun des trois mois du trimestre. En dessous, un job étudiant ne suffit pas, sauf si vous assumez seul un enfant. Cette condition de revenu minimum ne s'applique pas au conjoint ni aux bénéficiaires de la prime d'activité majorée.`,
+              text: `Le seuil de calcul est ${STUDENT_INCOME_THRESHOLD.toLocaleString("fr-FR")} € par mois (Service-Public, condition stricte : le revenu doit dépasser ce montant). La CAF peut comparer après arrondi à l'euro inférieur (${STUDENT_INCOME_THRESHOLD_CNAF_TRUNCATED.toLocaleString("fr-FR")} €) : ce n'est pas le seuil retenu pour le calcul de cette page. En dessous du seuil Service-Public, un job étudiant ne suffit pas, sauf si vous assumez seul un enfant. Cette condition de revenu minimum ne s'applique pas au conjoint ni aux bénéficiaires de la prime d'activité majorée.`,
             },
           ],
         },
@@ -644,7 +644,7 @@ export const primeActiviteGuide: Guide = {
             },
             {
               type: "paragraph",
-              text: `À Mayotte, le forfait d'une personne seule est de ${FORFAIT_MAYOTTE.toString().replace(".", ",")} € pour les montants calculés à partir d'${FORFAIT_MAYOTTE_FROM_LABEL} (décret n° 2026-713). Le seuil apprentis, étudiants et élèves stagiaires y est de ${STUDENT_INCOME_THRESHOLD_MAYOTTE_FROM_JULY.toLocaleString("fr-FR")} € depuis le 1er juillet 2026.`,
+              text: `À Mayotte, le forfait d'une personne seule est de ${FORFAIT_MAYOTTE.toString().replace(".", ",")} € pour les montants calculés à partir d'${FORFAIT_MAYOTTE_FROM_LABEL} (décret n° 2026-713). Pour le seuil apprentis, étudiants et élèves stagiaires, la dernière source consultée (1er juillet 2026) indique ${STUDENT_INCOME_THRESHOLD_MAYOTTE_FROM_JULY.toLocaleString("fr-FR")} € ; une mise à jour après la revalorisation du SMIC du 1er décembre 2026 reste à confirmer.`,
             },
           ],
         },
@@ -705,7 +705,7 @@ export const primeActiviteGuide: Guide = {
     {
       question: "Peut-on toucher la prime d'activité avec 1 800 € nets ?",
       answer:
-        "Parfois oui, parfois non. À 1 800 € de montant net social, la bonification est déjà au maximum (240,63 € à partir de 1 698,78 €). Un conjoint, des enfants ou une aide au logement décident ensuite si un montant reste dû.",
+        "Parfois oui, parfois non. À 1 800 € de montant net social, la bonification est déjà au maximum (240,63 € à partir de 1 726,38 €). Un conjoint, des enfants ou une aide au logement décident ensuite si un montant reste dû.",
     },
     {
       question: "Peut-on toucher la prime d'activité avec 2 000 € nets ?",
@@ -730,7 +730,7 @@ export const primeActiviteGuide: Guide = {
     {
       question: "Peut-on toucher la prime d'activité en étant étudiant ?",
       answer:
-        "Oui, à partir de 18 ans, si le revenu d'activité mensuel dépasse 1 144,21 €, ou s'il est au moins égal à 1 144 € pour le calcul CAF, ou si vous assumez seul un ou plusieurs enfants. Cette condition de revenu minimum ne s'applique pas au conjoint ni aux bénéficiaires de la prime d'activité majorée. La gratification de stage ne compte pas.",
+        "Oui, à partir de 18 ans, si le revenu d'activité mensuel dépasse 1 162,80 € (seuil Service-Public, condition stricte), ou si vous assumez seul un ou plusieurs enfants. L'arrondi CAF à 1 162 € décrit une pratique de caisse et ne sert pas de seuil de calcul ici. Cette condition de revenu minimum ne s'applique pas au conjoint ni aux bénéficiaires de la prime d'activité majorée. La gratification de stage ne compte pas.",
     },
     {
       question: "Peut-on cumuler RSA et prime d'activité ?",

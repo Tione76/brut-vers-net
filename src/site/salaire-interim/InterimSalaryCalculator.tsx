@@ -20,6 +20,7 @@ import {
   buildInterimCopySummary,
   formatEuro,
   formatEuroApprox,
+  INTERIM_DEFAULT_HOURLY_DISPLAY,
   INTERIM_DEFAULT_MISSION_GROSS,
   INTERIM_HS_NET_WARNING,
   INTERIM_IFM_EXCEPTIONS,
@@ -233,7 +234,7 @@ export function InterimSalaryCalculator() {
   const baseId = useId();
   const [mode, setMode] = useState<InterimInputMode>("missionGross");
   const [missionGross, setMissionGross] = useState(String(INTERIM_DEFAULT_MISSION_GROSS));
-  const [hourlyDisplay, setHourlyDisplay] = useState("12,31");
+  const [hourlyDisplay, setHourlyDisplay] = useState(INTERIM_DEFAULT_HOURLY_DISPLAY);
   const [normalHours, setNormalHours] = useState("151,67");
   const [ot25, setOt25] = useState("0");
   const [ot50, setOt50] = useState("0");

@@ -116,6 +116,14 @@ export function HausseSmicDecembre2026Body() {
         <p className="actu-en-bref__note">
           Montant net indicatif. Le minimum légal est fixé en brut.
         </p>
+        <p className="actu-en-bref__note">
+          Statut au {F.inForceSinceLabel} : la hausse est entrée en vigueur
+          ({F.decreeLabel}). Les montants officiels applicables sont{" "}
+          {F.officialHourlyGrossLabel} brut/h, {F.officialMonthlyGrossLabel}{" "}
+          brut/mois à 35 h, et environ {F.officialNetMonthlyIndicativeLabel}{" "}
+          net indicatif. Voir le{" "}
+          <Link href={F.smicGuideHref}>guide du SMIC</Link>.
+        </p>
       </section>
 
       <section className="guide-section" id="revalorisation-avancee-decembre">
@@ -132,11 +140,12 @@ export function HausseSmicDecembre2026Body() {
           .
         </p>
         <p>
-          L&apos;annonce du {F.announcedOnLabel} anticipe la prochaine
+          L&apos;annonce du {F.announcedOnLabel} anticipait la prochaine
           revalorisation au {F.effectiveFromLabel}. Autrement dit, le nouveau
-          minimum doit s&apos;appliquer un mois plus tôt que l&apos;échéance
+          minimum devait s&apos;appliquer un mois plus tôt que l&apos;échéance
           annuelle habituelle. Au {F.verifiedOnLabel}, le texte réglementaire
-          précisant le futur barème brut n&apos;avait pas encore été identifié.
+          n&apos;était pas encore publié ; le {F.decreeLabel} a ensuite fixé le
+          barème applicable depuis le {F.inForceSinceLabel}.
         </p>
         <p>
           D&apos;après{" "}
@@ -224,10 +233,10 @@ export function HausseSmicDecembre2026Body() {
       <section className="guide-section" id="paie-de-decembre">
         <h2>Une hausse attendue sur la paie de décembre</h2>
         <p>
-          Si le calendrier annoncé est confirmé par le texte réglementaire, le
-          nouveau minimum concernera le travail effectué à partir du{" "}
-          {F.effectiveFromLabel}. Il s&apos;appliquera donc à la rémunération de
-          décembre, même lorsque l&apos;employeur verse ce salaire début janvier.
+          Le {F.decreeLabel} a confirmé le calendrier : le nouveau minimum
+          s&apos;applique au travail effectué à partir du {F.inForceSinceLabel}.
+          Il concerne donc la rémunération de décembre, même lorsque
+          l&apos;employeur verse ce salaire début janvier.
         </p>
         <p>
           La date du virement ne décale pas la prise d&apos;effet : ce qui

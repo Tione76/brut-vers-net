@@ -82,10 +82,9 @@ const AMELI_IJSS_MALADIE_HREF =
 
 /**
  * Barèmes IJSS maladie (cas général) publiés par l'Assurance Maladie.
- * Sélection selon la date de début de l'arrêt.
- *
- * Périmètre limité au barème Ameli publié pour les arrêts débutant à compter
- * du 1er juillet 2026 (plafond 2 613,83 € / IJ max 42,97 €).
+ * Sélection selon la date de début de l'arrêt (R. 323-4 CSS / Ameli) :
+ * le SMIC de référence est celui en vigueur le dernier jour du mois civil
+ * précédant le début de l'arrêt.
  *
  * Juin 2026 n'est pas simulé : les sources officielles consultées présentent
  * une incohérence sur le plafond mensuel. Aucun barème à 1,8 SMIC n'est simulé.
@@ -93,15 +92,28 @@ const AMELI_IJSS_MALADIE_HREF =
 export const IJSS_BAREMES: readonly SickLeaveBareme[] = [
   {
     effectiveFrom: "2026-07-01",
-    effectiveTo: null,
+    effectiveTo: "2026-12-31",
     smicMultiplier: IJSS_SMIC_MULTIPLIER,
     monthlyCeiling: 2613.83,
     maxDailyIjssGross: 42.97,
-    /** 1,4 × 1 867,02 € (SMIC au 1er juin 2026) ≈ 2 613,83 € Ameli. */
+    /** 1,4 × 1 867,02 € (SMIC au dernier jour de novembre = barème de juin). */
     smicMonthlyReference: 1867.02,
-    sourceLabel: "Ameli (arrêts débutant à compter du 1er juillet 2026)",
+    sourceLabel: "Ameli (arrêts débutant de juillet à décembre 2026)",
     notes:
-      "Plafond mensuel Ameli 2 613,83 € (Service-Public affiche parfois 2 613,82 €). IJ maximale publiée : 42,97 €. Multiplicateur 1,4 SMIC.",
+      "Plafond mensuel Ameli 2 613,83 € pour un arrêt débutant en décembre 2026 (SMIC au 1er novembre). IJ maximale publiée : 42,97 €. Multiplicateur 1,4 SMIC.",
+    sourceHref: AMELI_IJSS_MALADIE_HREF,
+  },
+  {
+    effectiveFrom: "2027-01-01",
+    effectiveTo: null,
+    smicMultiplier: IJSS_SMIC_MULTIPLIER,
+    monthlyCeiling: 2656.29,
+    maxDailyIjssGross: 43.67,
+    /** 1,4 × 1 897,35 € (SMIC au 1er décembre 2026). */
+    smicMonthlyReference: 1897.35,
+    sourceLabel: "Ameli (arrêts débutant à compter du 1er janvier 2027)",
+    notes:
+      "Plafond mensuel Ameli 2 656,29 € pour un arrêt débutant à compter du 1er janvier 2027 (SMIC au 1er décembre 2026). IJ maximale publiée : 43,67 €. Multiplicateur 1,4 SMIC.",
     sourceHref: AMELI_IJSS_MALADIE_HREF,
   },
 ] as const;

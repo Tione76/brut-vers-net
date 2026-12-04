@@ -9,6 +9,7 @@ import {
   HCR_OT_RATE_40_TO_43,
   HCR_OT_RATE_FROM_44,
   MAYOTTE_SMIC_HOURLY,
+  MAYOTTE_SMIC_MONTHLY,
   MINIMUM_GARANTI,
 } from "@/site/smic-hotelier/engine";
 import {
@@ -173,7 +174,7 @@ export const smicHotelierGuide: Guide = {
           items: [
             "Hôtels avec ou sans restaurant, restaurants traditionnels, cafés et débits de boissons : souvent HCR, sous réserve du champ réel de l'entreprise.",
             "Restauration rapide : autre convention (IDCC 1501). Un métier de restauration ne suffit pas à conclure.",
-            `Mayotte et certains territoires : le SMIC horaire peut différer. Le tableau de cette page utilise le SMIC métropolitain de ${L.smicHourly}. À Mayotte, le SMIC horaire brut est de ${formatHcrEuro(MAYOTTE_SMIC_HOURLY)} depuis le ${SMIC_HOTELIER_SMIC_EFFECTIVE_FROM_LABEL}.`,
+            `Mayotte et certains territoires : le SMIC horaire peut différer. Le tableau de cette page utilise le SMIC métropolitain de ${L.smicHourly}. À Mayotte, le SMIC horaire brut est de ${formatHcrEuro(MAYOTTE_SMIC_HOURLY)} depuis le ${SMIC_HOTELIER_SMIC_EFFECTIVE_FROM_LABEL}, soit ${formatHcrEuro(MAYOTTE_SMIC_MONTHLY)} brut par mois à 35 h (montant officiel publié).`,
           ],
         },
         {
@@ -608,9 +609,9 @@ export const smicHotelierGuide: Guide = {
         type: "list",
         items: [
           {
-            text: `${SMIC_HOTELIER_SOURCES.arreteSmicJuin2026.label}.`,
-            href: SMIC_HOTELIER_SOURCES.arreteSmicJuin2026.href,
-            label: SMIC_HOTELIER_SOURCES.arreteSmicJuin2026.org,
+            text: `${SMIC_HOTELIER_SOURCES.decretSmicDecembre2026.label}.`,
+            href: SMIC_HOTELIER_SOURCES.decretSmicDecembre2026.href,
+            label: SMIC_HOTELIER_SOURCES.decretSmicDecembre2026.org,
           },
           {
             text: `${SMIC_HOTELIER_SOURCES.servicePublicSmic.label}.`,
@@ -618,7 +619,7 @@ export const smicHotelierGuide: Guide = {
             label: SMIC_HOTELIER_SOURCES.servicePublicSmic.org,
           },
           {
-            text: `${SMIC_HOTELIER_SOURCES.codeTravailSmic.label} ; ${SMIC_HOTELIER_SOURCES.codeTravailMinimumGaranti.label}.`,
+            text: `${SMIC_HOTELIER_SOURCES.codeTravailSmic.label} ; ${SMIC_HOTELIER_SOURCES.codeTravailMinimumGaranti.label} ; ${SMIC_HOTELIER_SOURCES.codeTravailNourriture.label}.`,
             href: SMIC_HOTELIER_SOURCES.codeTravailSmic.href,
             label: "Légifrance",
           },

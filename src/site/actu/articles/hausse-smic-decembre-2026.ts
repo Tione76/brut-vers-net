@@ -27,8 +27,15 @@ export const HAUSSE_SMIC_DECEMBRE_2026_FACTS = {
   publicSenatSyndicatsHref:
     "https://www.publicsenat.fr/actualites/politique/hausse-du-smic-les-syndicats-jugent-la-reponse-insuffisante-et-la-cgt-appelle-a-la-greve-le-17-novembre",
   verifiedOnLabel: "9 novembre 2026",
+  inForceSinceLabel: "1er décembre 2026",
+  decreeLabel: "décret n° 2026-1082 du 25 novembre 2026",
+  decreeHref: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987",
+  officialHourlyGrossLabel: "12,51 €",
+  officialMonthlyGrossLabel: "1 897,35 €",
+  officialNetMonthlyIndicativeLabel: "1 501,94 €",
   smicHoursGuideHref: "/smic-selon-nombre-heures",
   partTimeGuideHref: "/salaire-temps-partiel",
+  smicGuideHref: "/smic",
 } as const;
 
 export const hausseSmicDecembre2026Article: ActuArticle = {
@@ -45,7 +52,7 @@ export const hausseSmicDecembre2026Article: ActuArticle = {
     "Le gouvernement annonce une hausse du SMIC de 1,6 % au 1er décembre 2026. Net annoncé à 1 502 € pour un temps plein, soit environ 24 € de plus qu'aujourd'hui.",
   /** Première publication prévue (article pas encore déployé). */
   publishedAt: "2026-11-09T15:56:07+01:00",
-  modifiedAt: "2026-11-09T15:56:07+01:00",
+  modifiedAt: "2026-12-04T16:00:00+01:00",
   authorName: "Antoine",
   category: "Actualités",
   cover: ACTU_COVERS["hausse-smic-decembre-2026"],

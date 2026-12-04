@@ -33,11 +33,11 @@ export const MC_MIN_WAGE_EDITORIAL_YEAR = 2026;
  * - UPDATED_AT : même jour civil pour cette première version.
  */
 export const MC_MIN_WAGE_PUBLISHED_AT = "2026-11-01T00:00:00+01:00";
-export const MC_MIN_WAGE_UPDATED_AT = "2026-11-01T00:00:00+01:00";
-export const MC_MIN_WAGE_UPDATED_AT_LABEL = "1er novembre 2026";
+export const MC_MIN_WAGE_UPDATED_AT = "2026-12-04T00:00:00+01:00";
+export const MC_MIN_WAGE_UPDATED_AT_LABEL = "4 décembre 2026";
 
-export const MC_MIN_WAGE_SOURCES_VERIFIED_AT = "2026-11-01";
-export const MC_MIN_WAGE_SOURCES_VERIFIED_AT_LABEL = "1er novembre 2026";
+export const MC_MIN_WAGE_SOURCES_VERIFIED_AT = "2026-12-04";
+export const MC_MIN_WAGE_SOURCES_VERIFIED_AT_LABEL = "4 décembre 2026";
 
 export const MC_MIN_WAGE_H1 = "Salaire minimum à Monaco en 2026 : montants et règles";
 
@@ -54,42 +54,42 @@ export const MC_MIN_WAGE_SUBTITLE =
 export const MC_MIN_WAGE_AMOUNTS_BLOCK_TITLE =
   "L'essentiel sur le salaire minimum à Monaco";
 
-export const MC_SMIC_CURRENT_FROM = "2026-06-01";
-export const MC_SMIC_CURRENT_FROM_LABEL = "1er juin 2026";
-export const MC_SMIC_CIRCULAR_DATE_LABEL = "26 mai 2026";
-export const MC_SMIC_JOURNAL_PUBLISHED_LABEL = "5 juin 2026";
-export const MC_SMIC_PREVIOUS_FROM = "2026-01-01";
-export const MC_SMIC_PREVIOUS_FROM_LABEL = "1er janvier 2026";
+export const MC_SMIC_CURRENT_FROM = "2026-12-01";
+export const MC_SMIC_CURRENT_FROM_LABEL = "1er décembre 2026";
+export const MC_SMIC_CIRCULAR_DATE_LABEL = "26 novembre 2026";
+export const MC_SMIC_JOURNAL_PUBLISHED_LABEL = "4 décembre 2026";
+export const MC_SMIC_PREVIOUS_FROM = "2026-06-01";
+export const MC_SMIC_PREVIOUS_FROM_LABEL = "1er juin 2026";
 
 export const MC_FULL_TIME_WEEKLY = 39;
 export const MC_FULL_TIME_MONTHLY_HOURS = 169;
 
-/** Taux horaire de base publié (circulaire n° 2026-7). */
-export const MC_SMIC_HOURLY = 12.31;
+/** Taux horaire de base publié (circulaire n° 2026-16). */
+export const MC_SMIC_HOURLY = 12.51;
 /** Mensuel de référence publié pour 39 h / 169 h. Ne pas le recalculer. */
-export const MC_SMIC_MONTHLY = 2080.39;
+export const MC_SMIC_MONTHLY = 2114.19;
 /** Minimum garanti publié, distinct du SMIC. */
-export const MC_MINIMUM_GARANTI = 4.35;
+export const MC_MINIMUM_GARANTI = 4.39;
 
-export const MC_SMIC_PREVIOUS_HOURLY = 12.02;
-export const MC_SMIC_PREVIOUS_MONTHLY = 2031.38;
+export const MC_SMIC_PREVIOUS_HOURLY = 12.31;
+export const MC_SMIC_PREVIOUS_MONTHLY = 2080.39;
 
 /** Indemnité de 5 % calculée sur le mensuel de référence, arrondie au centime. */
 export const MC_INDEMNITY_MONTHLY = exceptionAllowance(MC_SMIC_MONTHLY);
 /** Base + indemnité, avant cotisations applicables et avant impôt. */
 export const MC_TOTAL_BEFORE_DEDUCTIONS = totalBeforeDeductions(MC_SMIC_MONTHLY);
 
-/** Barèmes jeunes publiés (circulaire n° 2026-8), pas recalculés. */
-export const MC_YOUTH_17_HOURLY = 11.08;
-export const MC_YOUTH_17_WEEKLY = 432.12;
-export const MC_YOUTH_17_MONTHLY = 1872.52;
-export const MC_YOUTH_16_HOURLY = 9.85;
-export const MC_YOUTH_16_WEEKLY = 384.15;
-export const MC_YOUTH_16_MONTHLY = 1664.65;
+/** Barèmes jeunes publiés (circulaire n° 2026-17), pas recalculés. */
+export const MC_YOUTH_17_HOURLY = 11.26;
+export const MC_YOUTH_17_WEEKLY = 439.14;
+export const MC_YOUTH_17_MONTHLY = 1902.94;
+export const MC_YOUTH_16_HOURLY = 10.01;
+export const MC_YOUTH_16_WEEKLY = 390.39;
+export const MC_YOUTH_16_MONTHLY = 1691.69;
 
-export const MC_ADULT_WEEKLY = 480.09;
-export const MC_OVERTIME_25_HOURLY = 15.39;
-export const MC_OVERTIME_50_HOURLY = 18.47;
+export const MC_ADULT_WEEKLY = 487.89;
+export const MC_OVERTIME_25_HOURLY = 15.64;
+export const MC_OVERTIME_50_HOURLY = 18.77;
 
 export const MC_PART_TIME_20_HOURS = 20;
 export const MC_PART_TIME_35_HOURS = 35;
@@ -106,10 +106,10 @@ export const MC_PART_TIME_35_MONTHLY = prorataOfficialMonthly(
   MC_FULL_TIME_WEEKLY,
 );
 
-/** Première année d'apprentissage, montants publiés (circulaire n° 2026-9), base 169 h. */
-export const MC_APPRENTICE_Y1_16 = 561.71;
-export const MC_APPRENTICE_Y1_18 = 894.57;
-export const MC_APPRENTICE_Y1_21 = 1102.61;
+/** Première année d'apprentissage, montants publiés (circulaire n° 2026-18), base 169 h. */
+export const MC_APPRENTICE_Y1_16 = 570.83;
+export const MC_APPRENTICE_Y1_18 = 909.1;
+export const MC_APPRENTICE_Y1_21 = 1120.52;
 
 export const MC_COMPARE_FR_HOURLY = SMIC_CURRENT.hourlyGross;
 export const MC_COMPARE_FR_MONTHLY = SMIC_CURRENT.monthlyGross;
@@ -155,6 +155,36 @@ export const MC_MIN_WAGE_LABELS = {
 };
 
 export const MC_MIN_WAGE_SOURCES = {
+  circular2026_16: {
+    org: "Journal de Monaco",
+    label: "Circulaire n° 2026-16 du 26 novembre 2026, SMIC applicable au 1er décembre 2026",
+    href: "https://journaldemonaco.gouv.mc/fr/Journaux/2026/Journal-8828/Circulaire-n-2026-16-du-26-novembre-2026-relative-au-S.M.I.C.-Salaire-Minimum-Interprofessionnel-de-Croissance-applicable-a-compter-du-1er-decembre-2026",
+    documentDate: "2026-11-26",
+    publishedAt: "2026-12-04",
+    effectiveFrom: "2026-12-01",
+    consultedAt: "2026-12-04",
+    scope: "SMIC horaire, mensuel 39 h / 169 h, minimum garanti, rappel des 5 %",
+  },
+  circular2026_17: {
+    org: "Journal de Monaco",
+    label: "Circulaire n° 2026-17 du 26 novembre 2026, barèmes complémentaires du SMIC",
+    href: "https://journaldemonaco.gouv.mc/fr/Journaux/2026/Journal-8828/Circulaire-n-2026-17-du-26-novembre-2026-relative-au-S.M.I.C.-Salaire-Minimum-Interprofessionnel-de-Croissance-applicable-a-compter-du-1er-decembre-2026",
+    documentDate: "2026-11-26",
+    publishedAt: "2026-12-04",
+    effectiveFrom: "2026-12-01",
+    consultedAt: "2026-12-04",
+    scope: "Barèmes par âge, hebdomadaire, mensuel, majorations, avantages en nature",
+  },
+  circular2026_18: {
+    org: "Journal de Monaco",
+    label: "Circulaire n° 2026-18 du 26 novembre 2026, rémunération minimale des apprentis",
+    href: "https://journaldemonaco.gouv.mc/fr/Journaux/2026/Journal-8828/Circulaire-n-2026-18-du-26-novembre-2026-relative-a-la-remuneration-minimale-des-apprenti-e-s-lie-e-s-par-contrat-d-apprentissage-applicable-a-compter-du-1er-decembre-2026",
+    documentDate: "2026-11-26",
+    publishedAt: "2026-12-04",
+    effectiveFrom: "2026-12-01",
+    consultedAt: "2026-12-04",
+    scope: "Barème apprentis, rappel SMIC juin et décembre 2026, 5 %",
+  },
   circular2026_7: {
     org: "Journal de Monaco",
     label: "Circulaire n° 2026-7 du 26 mai 2026, SMIC applicable au 1er juin 2026",
@@ -163,7 +193,7 @@ export const MC_MIN_WAGE_SOURCES = {
     publishedAt: "2026-06-05",
     effectiveFrom: "2026-06-01",
     consultedAt: "2026-11-01",
-    scope: "SMIC horaire, mensuel 39 h / 169 h, minimum garanti, rappel des 5 %",
+    scope: "SMIC horaire, mensuel 39 h / 169 h, minimum garanti, rappel des 5 % (historique juin)",
   },
   circular2026_8: {
     org: "Journal de Monaco",
@@ -173,7 +203,7 @@ export const MC_MIN_WAGE_SOURCES = {
     publishedAt: "2026-06-05",
     effectiveFrom: "2026-06-01",
     consultedAt: "2026-11-01",
-    scope: "Barèmes par âge, hebdomadaire, mensuel, majorations, avantages en nature",
+    scope: "Barèmes par âge, hebdomadaire, mensuel, majorations, avantages en nature (historique juin)",
   },
   circular2026_9: {
     org: "Journal de Monaco",
@@ -183,7 +213,7 @@ export const MC_MIN_WAGE_SOURCES = {
     publishedAt: "2026-06-05",
     effectiveFrom: "2026-06-01",
     consultedAt: "2026-11-01",
-    scope: "Barème apprentis, rappel SMIC janvier et juin 2026, 5 %",
+    scope: "Barème apprentis, rappel SMIC janvier et juin 2026, 5 % (historique juin)",
   },
   law739: {
     org: "Legimonaco",

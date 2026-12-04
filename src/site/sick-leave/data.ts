@@ -103,7 +103,10 @@ export const SICK_LEAVE_PERIMETER_NOTE = `Périmètre de la simulation : ${SICK_
 
 export const SICK_LEAVE_DEFAULT_MONTHLY_GROSS = 2000;
 
-export const CURRENT_IJSS_BAREME_JULY_2026 = IJSS_BAREMES[IJSS_BAREMES.length - 1]!;
+/** Barème Ameli pour les arrêts débutant de juillet à décembre 2026. */
+export const CURRENT_IJSS_BAREME_JULY_2026 = IJSS_BAREMES[0]!;
+/** Barème Ameli pour les arrêts débutant à compter du 1er janvier 2027. */
+export const IJSS_BAREME_FROM_JANUARY_2027 = IJSS_BAREMES[1]!;
 
 export function formatEuro(value: number): string {
   return formatCurrency(value);
