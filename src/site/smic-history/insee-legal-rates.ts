@@ -84,4 +84,5 @@ export const INSEE_LEGAL_RATES = [
   {"year":2024,"publicationDate":"2024-10-24","effectiveDate":"2024-11-01","hourlyGrossEur":11.88,"monthlyGross151":1801.8,"monthlyGross169Eur":null,"hourlyGrossFrf":null,"monthlyGross169Frf":null},
   {"year":2026,"publicationDate":"2025-12-18","effectiveDate":"2026-01-01","hourlyGrossEur":12.02,"monthlyGross151":1823.03,"monthlyGross169Eur":null,"hourlyGrossFrf":null,"monthlyGross169Frf":null},
   {"year":2026,"publicationDate":"2026-05-22","effectiveDate":"2026-06-01","hourlyGrossEur":12.31,"monthlyGross151":1867.02,"monthlyGross169Eur":null,"hourlyGrossFrf":null,"monthlyGross169Frf":null},
+  {"year":2026,"publicationDate":"2026-11-25","effectiveDate":"2026-12-01","hourlyGrossEur":12.51,"monthlyGross151":1897.35,"monthlyGross169Eur":null,"hourlyGrossFrf":null,"monthlyGross169Frf":null},
 ] as const satisfies readonly InseeLegalRateRow[];

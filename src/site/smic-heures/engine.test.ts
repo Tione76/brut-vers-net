@@ -20,21 +20,29 @@ import {
   weeklyToMonthlyHours,
 } from "./engine";
 
-/** Valeurs de non-régression (audit 18/09/2026). */
+/** Points de contrôle au barème de décembre 2026. */
+function expectedPartTime(weeklyHours: number) {
+  const monthlyHours = weeklyToMonthlyHours(weeklyHours);
+  const gross = roundCent(monthlyHours * SMIC_CURRENT.hourlyGross);
+  const net = roundCent(gross * getSmicIndicativeNetRatio());
+  return { gross, net, monthlyHours };
+}
+
 const REGRESSION: Record<
   number,
   { gross: number; net: number; monthlyHours?: number }
 > = {
-  10: { gross: 533.43, net: 422.26 },
-  20: { gross: 1066.87, net: 844.53 },
-  24: { gross: 1280.24, net: 1013.44, monthlyHours: 104 },
-  25: { gross: 1333.58, net: 1055.66 },
-  28: { gross: 1493.61, net: 1182.34 },
-  30: { gross: 1600.3, net: 1266.79, monthlyHours: 130 },
-  32: { gross: 1706.99, net: 1351.25 },
-  35: { gross: 1867.02, net: 1477.93 },
-  36: { gross: 1933.7, net: 1537.48 },
-  39: { gross: 2133.74, net: 1716.14 },
+  10: expectedPartTime(10),
+  20: expectedPartTime(20),
+  24: { ...expectedPartTime(24), monthlyHours: 104 },
+  25: expectedPartTime(25),
+  28: expectedPartTime(28),
+  30: { gross: 1626.3, net: expectedPartTime(30).net, monthlyHours: 130 },
+  32: expectedPartTime(32),
+  35: {
+    gross: SMIC_CURRENT.monthlyGross,
+    net: SMIC_CURRENT.monthlyNetIndicative,
+  },
 };
 
 describe("smic-heures engine", () => {
@@ -76,6 +84,13 @@ describe("smic-heures engine", () => {
       expect(result.annualNetProjection).toBe(roundCent(expected.net * 12));
     },
   );
+
+  it("fixe les contrôles officiels 30 h / 35 h / 39 h", () => {
+    expect(calculateSmicForWeeklyHours(30)!.monthlyGross).toBe(1626.3);
+    expect(calculateSmicForWeeklyHours(35)!.monthlyGross).toBe(1897.35);
+    expect(calculateSmicForWeeklyHours(35)!.monthlyNetEstimated).toBe(1501.94);
+    expect(calculateSmicForWeeklyHours(39)!.monthlyGross).toBe(2168.4);
+  });
 
   it("calcule toutes les heures entières de 10 à 44 sans NaN", () => {
     for (let h = SMIC_HOURS_MIN; h <= SMIC_HOURS_MAX; h += 1) {
@@ -124,8 +139,7 @@ describe("smic-heures engine", () => {
     expect(r39.monthlyNetEstimated).toBe(
       roundCent(SMIC_CURRENT.monthlyNetIndicative + otNet),
     );
-    expect(r39.monthlyNetEstimated).toBe(1716.14);
-    expect(r39.annualNetProjection).toBe(roundCent(1716.14 * 12));
+    expect(r39.annualNetProjection).toBe(roundCent(r39.monthlyNetEstimated * 12));
   });
 
   it("sépare base 35 h et HS majorées à 36 h et 39 h", () => {
@@ -230,8 +244,8 @@ describe("smic-heures engine", () => {
   it("fixe la valeur brute d'une heure supplémentaire à +25 % et à +50 %", () => {
     expect(smicOvertimeHourlyGross(25)).toBe(roundCent(SMIC_CURRENT.hourlyGross * 1.25));
     expect(smicOvertimeHourlyGross(50)).toBe(roundCent(SMIC_CURRENT.hourlyGross * 1.5));
-    expect(smicOvertimeHourlyGross(25)).toBe(15.39);
-    expect(smicOvertimeHourlyGross(50)).toBe(18.47);
+    expect(smicOvertimeHourlyGross(25)).toBe(15.64);
+    expect(smicOvertimeHourlyGross(50)).toBe(18.77);
   });
 
   it("aligne 4 h et 5 h supplémentaires hebdomadaires sur 39 h et 40 h", () => {
@@ -248,11 +262,12 @@ describe("smic-heures engine", () => {
   });
 
   it("s'appuie sur la source SMIC centralisée", () => {
-    expect(SMIC_EFFECTIVE_FROM).toBe("2026-06-01");
+    expect(SMIC_EFFECTIVE_FROM).toBe("2026-12-01");
     expect(SMIC_SOURCES.servicePublic.href).toContain("F2300");
+    expect(SMIC_SOURCES.decretDecembre2026.href).toContain("JORFTEXT000055143987");
     expect(SMIC_SOURCES.arreteMai2026.href).toContain("JORFTEXT");
     expect(SMIC_SOURCES.tempsPartiel.href).toContain("F32428");
-    expect(SMIC_CURRENT.hourlyGross).toBe(12.31);
+    expect(SMIC_CURRENT.hourlyGross).toBe(12.51);
   });
 
   it("n'arrondit pas les heures mensualisées avant le calcul monétaire", () => {

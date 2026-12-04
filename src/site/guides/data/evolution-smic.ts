@@ -415,7 +415,7 @@ export const evolutionSmicGuide: Guide = {
         },
         {
           type: "paragraph",
-          text: "Troisièmement, les pouvoirs publics peuvent décider d'un relèvement supplémentaire ou anticipé, par décret ou arrêté. Une annonce n'est pas un montant applicable : seuls le texte publié et sa date d'entrée en vigueur fixent le taux. Le relèvement du 1er novembre 2024 à 11,88 € n'était pas le mécanisme automatique des 2 % : la notice du décret n° 2024-951 du 23 octobre 2024 le présente comme une anticipation de la revalorisation annuelle.",
+          text: "Troisièmement, les pouvoirs publics peuvent décider d'un relèvement supplémentaire ou anticipé, par décret ou arrêté. Une annonce n'est pas un montant applicable : seuls le texte publié et sa date d'entrée en vigueur fixent le taux. Le relèvement du 1er novembre 2024 à 11,88 € n'était pas le mécanisme automatique des 2 % : la notice du décret n° 2024-951 du 23 octobre 2024 le présente comme une anticipation de la revalorisation annuelle. De même, le décret n° 2026-1082 du 25 novembre 2026 fixe le barème applicable au 1er décembre 2026 à 12,51 € brut de l'heure.",
         },
         {
           type: "internal-link",
@@ -430,6 +430,13 @@ export const evolutionSmicGuide: Guide = {
           intro: "Décret du 23 octobre 2024 :",
           label: SMIC_HISTORY_SOURCES.decretNovembre2024.label,
           href: SMIC_HISTORY_SOURCES.decretNovembre2024.href,
+        },
+        {
+          type: "internal-link",
+          variant: "guide",
+          intro: "Décret du 25 novembre 2026 :",
+          label: SMIC_HISTORY_SOURCES.decretDecembre2026.label,
+          href: SMIC_HISTORY_SOURCES.decretDecembre2026.href,
         },
       ],
     },
@@ -468,6 +475,10 @@ export const evolutionSmicGuide: Guide = {
     {
       question: "Quel était le SMIC en 2009 ?",
       answer: buildYearAnswer(2009).text,
+    },
+    {
+      question: `Quel est le SMIC en ${SMIC_HISTORY_EDITORIAL_YEAR} ?`,
+      answer: `En ${SMIC_HISTORY_EDITORIAL_YEAR}, trois taux bruts se succèdent : 12,02 € / h (1 823,03 € / mois à 35 h) au 1er janvier, 12,31 € / h (1 867,02 € / mois) au 1er juin, puis 12,51 € / h (1 897,35 € / mois) au 1er décembre.`,
     },
     {
       question: "Pourquoi le montant du SMIC peut-il changer plusieurs fois dans une année ?",
@@ -605,6 +616,13 @@ export const evolutionSmicGuide: Guide = {
         intro: `${SMIC_HISTORY_SOURCES.servicePublic.org} :`,
         label: SMIC_HISTORY_SOURCES.servicePublic.label,
         href: SMIC_HISTORY_SOURCES.servicePublic.href,
+      },
+      {
+        type: "internal-link",
+        variant: "guide",
+        intro: `${SMIC_HISTORY_SOURCES.decretDecembre2026.org} :`,
+        label: SMIC_HISTORY_SOURCES.decretDecembre2026.label,
+        href: SMIC_HISTORY_SOURCES.decretDecembre2026.href,
       },
       {
         type: "internal-link",

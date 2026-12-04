@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SMIC_CURRENT } from "@/site/smic/data";
 import {
   CH_COMPARE_FR_HOURLY,
   CH_ECB_CHF_PER_EUR,
@@ -52,9 +53,9 @@ describe("salaire minimum Suisse - engine", () => {
     expect(eurToChf(26.59, 0.9247)).toBe(24.59);
     expect(CH_ECB_CHF_PER_EUR).toBe(0.9247);
     expect(CH_GENEVE_HOURLY_EUR).toBe(26.59);
-    expect(percentDiffVsBase(26.59, 12.31)).toBe(116);
-    expect(CH_GENEVE_VS_FR_PCT).toBe(116);
-    expect(CH_COMPARE_FR_HOURLY).toBe(12.31);
+    expect(percentDiffVsBase(26.59, SMIC_CURRENT.hourlyGross)).toBe(112.5);
+    expect(CH_GENEVE_VS_FR_PCT).toBe(112.5);
+    expect(CH_COMPARE_FR_HOURLY).toBe(SMIC_CURRENT.hourlyGross);
   });
 
   it("conserve une fourchette tessinoise, pas un taux unique", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SMIC_CURRENT } from "@/site/smic/data";
 import {
   DE_COMPARE_FR_HOURLY,
   DE_COMPARE_FR_MONTHLY,
@@ -46,11 +47,11 @@ describe("salaire minimum Allemagne - engine", () => {
   });
 
   it("calcule l'écart avec le SMIC français", () => {
-    expect(DE_COMPARE_FR_HOURLY).toBe(12.31);
-    expect(absoluteDiff(DE_MIN_WAGE_CURRENT_HOURLY, DE_COMPARE_FR_HOURLY)).toBe(1.59);
-    expect(DE_COMPARE_HOURLY_DIFF).toBe(1.59);
-    expect(percentDiffVsBase(13.9, 12.31)).toBe(12.9);
-    expect(DE_COMPARE_HOURLY_PCT_VS_FR).toBe(12.9);
+    expect(DE_COMPARE_FR_HOURLY).toBe(SMIC_CURRENT.hourlyGross);
+    expect(absoluteDiff(DE_MIN_WAGE_CURRENT_HOURLY, DE_COMPARE_FR_HOURLY)).toBe(1.39);
+    expect(DE_COMPARE_HOURLY_DIFF).toBe(1.39);
+    expect(percentDiffVsBase(13.9, SMIC_CURRENT.hourlyGross)).toBe(11.1);
+    expect(DE_COMPARE_HOURLY_PCT_VS_FR).toBe(11.1);
   });
 
   it("calcule les hausses 2025→2026 et 2026→2027", () => {
@@ -61,7 +62,7 @@ describe("salaire minimum Allemagne - engine", () => {
   });
 
   it("expose les libellés FR et le repère minijob", () => {
-    expect(DE_COMPARE_FR_MONTHLY).toBe(1867.02);
+    expect(DE_COMPARE_FR_MONTHLY).toBe(SMIC_CURRENT.monthlyGross);
     expect(DE_COMPARE_MONTHLY_35_DIFF).toBe(
       absoluteDiff(DE_MIN_WAGE_EXAMPLE_MONTHLY[35], DE_COMPARE_FR_MONTHLY),
     );

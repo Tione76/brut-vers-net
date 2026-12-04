@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { SMIC_CURRENT, SMIC_EDITORIAL_YEAR, SMIC_PREVIOUS } from "@/site/smic/data";
+import {
+  SMIC_CURRENT,
+  SMIC_EDITORIAL_YEAR,
+  SMIC_PREVIOUS_2026_JAN,
+} from "@/site/smic/data";
 import { EUR_FRF_OFFICIAL_RATE, SMIG_1950 } from "./constants";
 import { convertFrfToEuro } from "./format";
 import { INSEE_INFLATION_QUARTERS } from "./insee-inflation";
@@ -97,6 +101,7 @@ describe("série historique du SMIC", () => {
     expect(entriesForYear(2024)).toHaveLength(2);
     expect(entriesForYear(2026).some((entry) => entry.effectiveDate === "2026-01-01")).toBe(true);
     expect(entriesForYear(2026).some((entry) => entry.effectiveDate === "2026-06-01")).toBe(true);
+    expect(entriesForYear(2026).some((entry) => entry.effectiveDate === "2026-12-01")).toBe(true);
   });
 
   it("annote 2000-2005 pour les garanties mensuelles", () => {
@@ -113,9 +118,9 @@ describe("série historique du SMIC", () => {
   it("aligne les derniers taux sur SMIC_CURRENT / SMIC_PREVIOUS et l'Insee", () => {
     expect(CURRENT_LEGAL_RATE.hourlyGross).toBe(SMIC_CURRENT.hourlyGross);
     expect(CURRENT_LEGAL_RATE.monthlyGross).toBe(SMIC_CURRENT.monthlyGross);
-    expect(CURRENT_LEGAL_RATE.effectiveDate).toBe("2026-06-01");
+    expect(CURRENT_LEGAL_RATE.effectiveDate).toBe("2026-12-01");
     const january = LEGAL_SMIC_ENTRIES.find((entry) => entry.effectiveDate === "2026-01-01");
-    expect(january?.hourlyGross).toBe(SMIC_PREVIOUS.hourlyGross);
+    expect(january?.hourlyGross).toBe(SMIC_PREVIOUS_2026_JAN.hourlyGross);
     expect(INSEE_LEGAL_RATES.some((row) => row.hourlyGrossEur === 12.31)).toBe(true);
     expect(INSEE_LEGAL_RATES.some((row) => row.effectiveDate === "2006-07-01" && row.hourlyGrossEur === 8.27)).toBe(
       true,
@@ -202,7 +207,9 @@ describe("série historique du SMIC", () => {
     });
     expect(entriesForYear(2025)).toHaveLength(1);
     expect(entriesForYear(2025)[0]?.seriesKind).toBe("continuation");
-    expect(entriesForYear(2026).map((entry) => entry.hourlyGross)).toEqual([12.02, 12.31]);
+    expect(entriesForYear(2026).map((entry) => entry.hourlyGross)).toEqual([
+      12.02, 12.31, 12.51,
+    ]);
   });
 
   it("valide les dates d'effet ISO des taux légaux", () => {

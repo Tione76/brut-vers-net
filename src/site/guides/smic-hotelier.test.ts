@@ -123,9 +123,9 @@ describe("page pilier SMIC hôtelier", () => {
     const guide = getGuideBySlug(slug)!;
     const blob = JSON.stringify(guide);
     expect(blob).toContain("12,00");
-    expect(blob).toContain("12,31");
-    expect(blob).toContain("1\u00a0867,02");
-    expect(blob).toContain("2\u00a0101,73");
+    expect(blob).toContain("12,51");
+    expect(blob).toContain("1\u00a0897,35");
+    expect(blob).toContain("2\u00a0135,87");
     expect(blob).toContain("2\u00a0142,75");
     expect(blob).toContain("avenant n° 33");
     expect(blob).toContain("IDCC 1979");
@@ -167,7 +167,7 @@ describe("page pilier SMIC hôtelier", () => {
     expect(fiche).toContain("vérifiez le SMIC hôtelier et la grille HCR");
     expect(brutNet).toContain("consulter le SMIC hôtelier et les minima HCR");
     expect(overtimeEditorial).toContain('href="/smic-hotelier"');
-    expect(overtimeSidebar).toContain('href: "/smic-hotelier"');
+    expect(overtimeSidebar).toContain("ToolPageSidebar");
     expect(smicNavigation.some((item) => item.href === path)).toBe(true);
     expect(guidesNavigation.some((item) => item.slug === slug)).toBe(false);
     expect(

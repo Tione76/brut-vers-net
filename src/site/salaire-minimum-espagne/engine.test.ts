@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SMIC_CURRENT } from "@/site/smic/data";
 import {
   ES_COMPARE_ANNUAL_PCT_VS_FR,
   ES_COMPARE_FR_ANNUAL,
@@ -49,10 +50,10 @@ describe("salaire minimum Espagne - engine", () => {
   });
 
   it("calcule l'écart annuel indicatif avec le SMIC français", () => {
-    expect(ES_COMPARE_FR_MONTHLY).toBe(1867.02);
-    expect(ES_COMPARE_FR_ANNUAL).toBe(22404.2);
-    expect(percentDiffVsBase(17094, 22404.2)).toBe(ES_COMPARE_ANNUAL_PCT_VS_FR);
-    expect(percentDiffVsBase(1424.5, 1867.02)).toBe(ES_COMPARE_TWELVE_PCT_VS_FR);
+    expect(ES_COMPARE_FR_MONTHLY).toBe(SMIC_CURRENT.monthlyGross);
+    expect(ES_COMPARE_FR_ANNUAL).toBe(SMIC_CURRENT.annualGross);
+    expect(percentDiffVsBase(17094, SMIC_CURRENT.annualGross)).toBe(ES_COMPARE_ANNUAL_PCT_VS_FR);
+    expect(percentDiffVsBase(1424.5, SMIC_CURRENT.monthlyGross)).toBe(ES_COMPARE_TWELVE_PCT_VS_FR);
   });
 
   it("additionne les cotisations salariales 2026 sans inventer un net", () => {

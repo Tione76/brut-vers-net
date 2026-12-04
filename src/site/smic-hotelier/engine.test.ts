@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { roundCent } from "@/site/salary-calculator";
 import { SMIC_CURRENT } from "@/site/smic/data";
 import {
   applicableHourlyRate,
@@ -46,10 +47,10 @@ describe("moteur SMIC hôtelier / HCR", () => {
     }
   });
 
-  it("utilise le brut mensuel officiel du SMIC à 35 h, pas 12,31 × 151,67", () => {
+  it("utilise le brut mensuel officiel du SMIC à 35 h, pas horaire × 151,67", () => {
     const smicFloor = getHcrRow(1, 1);
     expect(smicFloor.monthlyGross35h).toBe(SMIC_CURRENT.monthlyGross);
-    expect(monthlyBaseAt35h(SMIC_CURRENT.hourlyGross)).toBe(1867.02);
+    expect(monthlyBaseAt35h(SMIC_CURRENT.hourlyGross)).toBe(SMIC_CURRENT.monthlyGross);
     expect(monthlyBaseAt35h(12.55)).toBe(1903.46);
   });
 
@@ -58,8 +59,11 @@ describe("moteur SMIC hôtelier / HCR", () => {
     expect(HCR_MONTHLY_HOURS_AT_39).toBe(169);
 
     const smicFloor = getHcrRow(1, 1);
-    expect(smicFloor.overtimeGross39h).toBe(234.71);
-    expect(smicFloor.monthlyGross39h).toBe(2101.73);
+    const smicOt39 = monthlyOvertimeAt39h(SMIC_CURRENT.hourlyGross);
+    expect(smicFloor.overtimeGross39h).toBe(smicOt39);
+    expect(smicFloor.monthlyGross39h).toBe(
+      roundCent(SMIC_CURRENT.monthlyGross + smicOt39),
+    );
 
     const ii2 = getHcrRow(2, 2);
     expect(ii2.monthlyGross35h).toBe(1903.46);
@@ -89,11 +93,13 @@ describe("moteur SMIC hôtelier / HCR", () => {
   });
 
   it("produit le tableau 35 h / 39 h pour les quinze classifications", () => {
+    const smicOt39 = monthlyOvertimeAt39h(SMIC_CURRENT.hourlyGross);
+    const smic39 = roundCent(SMIC_CURRENT.monthlyGross + smicOt39);
     const expected = [
-      [1, 1, 12.31, 1867.02, 2101.73],
-      [1, 2, 12.31, 1867.02, 2101.73],
-      [1, 3, 12.31, 1867.02, 2101.73],
-      [2, 1, 12.31, 1867.02, 2101.73],
+      [1, 1, SMIC_CURRENT.hourlyGross, SMIC_CURRENT.monthlyGross, smic39],
+      [1, 2, SMIC_CURRENT.hourlyGross, SMIC_CURRENT.monthlyGross, smic39],
+      [1, 3, SMIC_CURRENT.hourlyGross, SMIC_CURRENT.monthlyGross, smic39],
+      [2, 1, SMIC_CURRENT.hourlyGross, SMIC_CURRENT.monthlyGross, smic39],
       [2, 2, 12.55, 1903.46, 2142.75],
       [2, 3, 13.17, 1997.49, 2248.6],
       [3, 1, 13.32, 2020.24, 2274.21],

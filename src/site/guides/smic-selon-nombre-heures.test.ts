@@ -24,7 +24,11 @@ import {
   SMIC_HOURS_OVERTIME_QUALIFICATION_NOTE,
   SMIC_HOURS_COMPENSATORY_REST_NOTE,
 } from "@/site/smic-heures/data";
-import { calculateSmicForWeeklyHours, formatEuro } from "@/site/smic-heures";
+import {
+  calculateSmicForWeeklyHours,
+  formatEuro,
+  weeklyToMonthlyHours,
+} from "@/site/smic-heures";
 import { roundCent } from "@/site/salary-calculator";
 import { SMIC_CURRENT, SMIC_LABELS, SMIC_SOURCES } from "@/site/smic/data";
 
@@ -133,7 +137,7 @@ describe("page SMIC selon le nombre d'heures", () => {
     expect(webpage.url).toBe(`https://www.brut-vers-net.fr${path}`);
     expect(String(webpage["@id"])).toContain(path);
     expect(webpage.datePublished).toContain("2026-09-18");
-    expect(webpage.dateModified).toContain("2026-09-29");
+    expect(webpage.dateModified).toContain("2026-12-04");
   });
 
   it("expose les ancres recherchées et les sources officielles à jour", () => {
@@ -203,10 +207,12 @@ describe("page SMIC selon le nombre d'heures", () => {
     expect(guide.faq.some((item) => item.answer.includes("ni travaillées ni rémunérées"))).toBe(
       true,
     );
-    expect(r32.monthlyGross).toBe(1706.99);
+    expect(r32.monthlyGross).toBe(
+      roundCent(weeklyToMonthlyHours(32) * SMIC_CURRENT.hourlyGross),
+    );
     expect(r35.monthlyGross).toBe(SMIC_CURRENT.monthlyGross);
     expect(r35.monthlyNetEstimated).toBe(SMIC_CURRENT.monthlyNetIndicative);
-    expect(r39.monthlyNetEstimated).toBe(1716.14);
+    expect(r39.monthlyGross).toBe(2168.4);
     expect(guide.introSummary?.items.some((item) => item.includes(SMIC_LABELS.hourlyGross))).toBe(
       true,
     );

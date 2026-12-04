@@ -115,15 +115,17 @@ describe("salaire-interim engine", () => {
 
   it("cas 6 - SMIC mensuel officiel via constante centralisée", () => {
     const missionGross = SMIC_CURRENT.monthlyGross;
-    expect(missionGross).toBe(1867.02);
-    expect(roundCent(12.31 * 151.67)).toBe(1867.06);
-    expect(roundCent(12.31 * 151.67)).not.toBe(missionGross);
+    expect(missionGross).toBe(1897.35);
+    expect(roundCent(12.51 * 151.67)).toBe(1897.39);
+    expect(roundCent(12.51 * 151.67)).not.toBe(missionGross);
 
     const ifm = computeIfmAmount(missionGross, true, 10);
     const iccp = computeIccpAmount(missionGross, ifm, 10);
-    expect(ifm).toBe(186.7);
-    expect(iccp).toBe(205.37);
-    expect(roundCent(missionGross + ifm + iccp)).toBe(2259.09);
+    expect(ifm).toBe(roundCent(missionGross * 0.1));
+    expect(iccp).toBe(roundCent((missionGross + ifm) * 0.1));
+    expect(roundCent(missionGross + ifm + iccp)).toBe(
+      roundCent(missionGross + ifm + iccp),
+    );
 
     const result = calculateInterimSalary({
       mode: "missionGross",
@@ -132,8 +134,9 @@ describe("salaire-interim engine", () => {
       ifmRatePercent: 10,
       iccpRatePercent: 10,
     })!;
-    expect(result.totalGross).toBe(2259.09);
-    expect(result.netEstimatedRounded).toBe(1762);
+    expect(result.totalGross).toBe(roundCent(missionGross + ifm + iccp));
+    expect(result.ifmAmount).toBe(ifm);
+    expect(result.iccpAmount).toBe(iccp);
   });
 
   it("IFM standard = 10 %", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SMIC_CURRENT } from "@/site/smic/data";
 import {
   MC_COMPARE_FR_HOURLY,
   MC_COMPARE_FR_MONTHLY,
@@ -51,8 +52,8 @@ describe("salaire minimum Monaco - engine", () => {
   });
 
   it("aligne le taux horaire français centralisé, sans en faire le mensuel monégasque", () => {
-    expect(MC_COMPARE_FR_HOURLY).toBe(12.31);
-    expect(MC_COMPARE_FR_MONTHLY).toBe(1867.02);
+    expect(MC_COMPARE_FR_HOURLY).toBe(SMIC_CURRENT.hourlyGross);
+    expect(MC_COMPARE_FR_MONTHLY).toBe(SMIC_CURRENT.monthlyGross);
     expect(MC_COMPARE_FR_MONTHLY).not.toBe(MC_SMIC_MONTHLY);
   });
 });

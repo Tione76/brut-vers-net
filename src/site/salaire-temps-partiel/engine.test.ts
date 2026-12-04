@@ -49,26 +49,26 @@ describe("calculs salaire temps partiel", () => {
   });
 
   it("dérive les repères SMIC du taux horaire centralisé", () => {
-    expect(SMIC_CURRENT.hourlyGross).toBe(12.31);
+    expect(SMIC_CURRENT.hourlyGross).toBe(12.51);
     const rows = partTimeSmicRows();
     expect(rows).toEqual([
       {
         label: "Mi-temps (17 h 30)",
         weeklyHours: 17.5,
         monthlyHours: 75.83,
-        monthlyGross: 933.51,
+        monthlyGross: 948.68,
       },
       {
         label: "24 heures",
         weeklyHours: 24,
         monthlyHours: 104,
-        monthlyGross: 1280.24,
+        monthlyGross: 1301.04,
       },
       {
         label: "80 % (28 heures)",
         weeklyHours: 28,
         monthlyHours: 121.33,
-        monthlyGross: 1493.61,
+        monthlyGross: 1517.88,
       },
     ]);
   });

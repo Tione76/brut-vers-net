@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SMIC_CURRENT } from "@/site/smic/data";
 import {
   PT_COMPARE_ANNUAL_PCT_VS_FR,
   PT_COMPARE_FR_ANNUAL,
@@ -62,9 +63,9 @@ describe("salaire minimum Portugal - engine", () => {
   });
 
   it("calcule l'écart annuel indicatif avec le SMIC français", () => {
-    expect(PT_COMPARE_FR_MONTHLY).toBe(1867.02);
-    expect(PT_COMPARE_FR_ANNUAL).toBe(22404.2);
-    expect(percentDiffVsBase(12880, 22404.2)).toBe(PT_COMPARE_ANNUAL_PCT_VS_FR);
+    expect(PT_COMPARE_FR_MONTHLY).toBe(SMIC_CURRENT.monthlyGross);
+    expect(PT_COMPARE_FR_ANNUAL).toBe(SMIC_CURRENT.annualGross);
+    expect(percentDiffVsBase(12880, SMIC_CURRENT.annualGross)).toBe(PT_COMPARE_ANNUAL_PCT_VS_FR);
     expect(PT_COMPARE_ANNUAL_PCT_VS_FR).toBeLessThan(0);
   });
 

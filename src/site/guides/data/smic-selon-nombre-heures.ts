@@ -716,7 +716,7 @@ export const smicSelonNombreHeuresGuide: Guide = {
             "Hebdomadaire théorique : heures de la semaine × SMIC horaire (utile pour comprendre, rarement le mode de paie).",
             "Mensualisation : H × 52 ÷ 12 × SMIC horaire (méthode retenue ici jusqu'à 35 h).",
             "Projection sur 12 mois au taux actuel : salaire mensuel × 12 avec le SMIC aujourd'hui applicable.",
-            `Cumul d'une année civile ayant connu une hausse : calculer chaque période de taux séparément (en ${SMIC_EDITORIAL_YEAR}, exemple pédagogique temps plein : ${SMIC_CALENDAR_YEAR_2026.monthsAtPreviousRate} mois à l'ancien taux + ${SMIC_CALENDAR_YEAR_2026.monthsAtCurrentRate} mois au taux actuel).`,
+            `Cumul d'une année civile ayant connu plusieurs hausses : calculer chaque période de taux séparément (en ${SMIC_EDITORIAL_YEAR}, exemple pédagogique temps plein : ${SMIC_CALENDAR_YEAR_2026.monthsAtJanuaryRate} mois au taux de janvier + ${SMIC_CALENDAR_YEAR_2026.monthsAtJuneRate} mois au taux de juin + ${SMIC_CALENDAR_YEAR_2026.monthsAtDecemberRate} mois au taux de décembre).`,
           ],
         },
         {

@@ -36,9 +36,9 @@ export const SMIC_HOURS_SLUG = "smic-selon-nombre-heures";
 export const SMIC_HOURS_PUBLISHED_AT = "2026-09-18";
 
 /** Dernière modification éditoriale réelle de l'article. */
-export const SMIC_HOURS_UPDATED_AT = "2026-09-29";
+export const SMIC_HOURS_UPDATED_AT = "2026-12-04";
 
-export const SMIC_HOURS_UPDATED_AT_LABEL = "29 septembre 2026";
+export const SMIC_HOURS_UPDATED_AT_LABEL = "4 décembre 2026";
 
 export const SMIC_HOURS_H1 =
   `SMIC selon le nombre d'heures en ${SMIC_EDITORIAL_YEAR} : brut et net de 10 h à 44 h`;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SMIC_CURRENT } from "@/site/smic/data";
 import {
   BE_COMPARE_FR_HOURLY,
   BE_COMPARE_FR_MONTHLY,
@@ -51,9 +52,9 @@ describe("salaire minimum Belgique - engine", () => {
   });
 
   it("calcule l'écart horaire indicatif avec le SMIC français", () => {
-    expect(BE_COMPARE_FR_HOURLY).toBe(12.31);
-    expect(BE_COMPARE_FR_MONTHLY).toBe(1867.02);
-    expect(percentDiffVsBase(13.5644, 12.31)).toBe(10.2);
-    expect(BE_COMPARE_HOURLY_PCT_VS_FR).toBe(10.2);
+    expect(BE_COMPARE_FR_HOURLY).toBe(SMIC_CURRENT.hourlyGross);
+    expect(BE_COMPARE_FR_MONTHLY).toBe(SMIC_CURRENT.monthlyGross);
+    expect(percentDiffVsBase(13.5644, SMIC_CURRENT.hourlyGross)).toBe(8.4);
+    expect(BE_COMPARE_HOURLY_PCT_VS_FR).toBe(8.4);
   });
 });

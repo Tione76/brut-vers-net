@@ -315,6 +315,7 @@ describe("page évolution du SMIC", () => {
     expect(blob).toContain("décret n° 2024-951");
     expect(blob).toContain("11,88");
     expect(blob).toContain("12,31");
+    expect(blob).toContain("12,51");
     expect(blob).toContain(SMIC_HISTORY_SOURCES.codeTravailAnnuel.href);
     expect(blob).toContain(SMIC_HISTORY_SOURCES.codeTravailAutomatique.href);
     expect(blob).toContain(SMIC_HISTORY_SOURCES.decretNovembre2024.href);

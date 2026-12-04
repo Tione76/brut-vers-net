@@ -1,4 +1,8 @@
-import { SMIC_CURRENT, SMIC_EDITORIAL_YEAR, SMIC_PREVIOUS } from "@/site/smic/data";
+import {
+  SMIC_CURRENT,
+  SMIC_EDITORIAL_YEAR,
+  SMIC_PREVIOUS_2026_JAN,
+} from "@/site/smic/data";
 import {
   ANNUAL_REVALUATION_JANUARY_FROM,
   EUR_FRF_OFFICIAL_RATE,
@@ -257,8 +261,10 @@ export function assertCurrentRatesMatchSite(): void {
   const january2026 = LEGAL_SMIC_ENTRIES.find(
     (entry) => entry.effectiveDate === "2026-01-01",
   );
-  if (january2026?.hourlyGross !== SMIC_PREVIOUS.hourlyGross) {
-    throw new Error("Le taux du 1er janvier 2026 ne correspond pas à SMIC_PREVIOUS.");
+  if (january2026?.hourlyGross !== SMIC_PREVIOUS_2026_JAN.hourlyGross) {
+    throw new Error(
+      "Le taux du 1er janvier 2026 ne correspond pas à SMIC_PREVIOUS_2026_JAN.",
+    );
   }
   if (SMIC_EDITORIAL_YEAR < 2026) {
     throw new Error("Année éditoriale incohérente.");

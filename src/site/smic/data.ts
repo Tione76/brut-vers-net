@@ -2,7 +2,7 @@
  * Source de vérité des montants SMIC affichés sur /smic.
  * À mettre à jour lors de chaque revalorisation / changement d'année éditoriale.
  *
- * Brut : montants légaux (arrêté / Service-Public).
+ * Brut : montants légaux (décret / arrêté / Service-Public).
  * Net : montants indicatifs Service-Public (pas un montant légal unique).
  *
  * En 2027 : mettre à jour SMIC_EDITORIAL_YEAR, montants, dates, historique récent.
@@ -13,14 +13,14 @@
 export const SMIC_EDITORIAL_YEAR = 2026;
 
 /** Dernière vérification des montants contre les sources officielles. */
-export const SMIC_VERIFIED_ON = "2026-09-18";
+export const SMIC_VERIFIED_ON = "2026-12-04";
 
 /** Date d'entrée en vigueur des montants affichés (pas la date de rédaction). */
-export const SMIC_EFFECTIVE_FROM = "2026-06-01";
+export const SMIC_EFFECTIVE_FROM = "2026-12-01";
 
-export const SMIC_EFFECTIVE_FROM_LABEL = "1er juin 2026";
+export const SMIC_EFFECTIVE_FROM_LABEL = "1er décembre 2026";
 
-export const SMIC_VERIFIED_ON_LABEL = "18 septembre 2026";
+export const SMIC_VERIFIED_ON_LABEL = "4 décembre 2026";
 
 /** Libellé court : application du barème. */
 export const SMIC_BAREME_APPLICABLE_LINE = `Barème applicable depuis le ${SMIC_EFFECTIVE_FROM_LABEL}`;
@@ -32,38 +32,53 @@ export const SMIC_BAREME_VERIFIED_LINE = `Barème vérifié le ${SMIC_VERIFIED_O
 export const SMIC_MONTHLY_HOURS = 151.67;
 
 export const SMIC_CURRENT = {
-  hourlyGross: 12.31,
-  hourlyNetIndicative: 9.74,
-  monthlyGross: 1867.02,
-  monthlyNetIndicative: 1477.93,
-  annualGross: 22404.2,
-  annualNetIndicative: 17735.19,
+  hourlyGross: 12.51,
+  hourlyNetIndicative: 9.9,
+  monthlyGross: 1897.35,
+  monthlyNetIndicative: 1501.94,
+  /** Projection 12 × mensuel au barème de décembre (Service-Public). */
+  annualGross: 22768.2,
+  /** Projection 12 × net indicatif au barème de décembre (Service-Public). */
+  annualNetIndicative: 18023.34,
 } as const;
 
-/** Montants en vigueur du 1er janvier au 31 mai 2026 (avant revalorisation automatique). */
+/**
+ * Barème immédiatement antérieur (1er juin au 30 novembre 2026).
+ * Sert au calcul de la dernière hausse affichée.
+ */
 export const SMIC_PREVIOUS = {
+  hourlyGross: 12.31,
+  monthlyGross: 1867.02,
+  effectiveFrom: "2026-06-01",
+  effectiveFromLabel: "1er juin 2026",
+} as const;
+
+/** Montants en vigueur du 1er janvier au 31 mai 2026. */
+export const SMIC_PREVIOUS_2026_JAN = {
   hourlyGross: 12.02,
   monthlyGross: 1823.03,
   effectiveFrom: "2026-01-01",
   effectiveFromLabel: "1er janvier 2026",
 } as const;
 
-/** Alias historique : même objet que SMIC_PREVIOUS. */
-export const SMIC_PREVIOUS_2026_JAN = SMIC_PREVIOUS;
+/** Alias explicite du barème de juin 2026. */
+export const SMIC_PREVIOUS_2026_JUN = SMIC_PREVIOUS;
 
-/** Hausse officielle au 1er juin 2026. */
-export const SMIC_LAST_INCREASE_PERCENT = 2.41;
+/** Hausse officielle au 1er décembre 2026 (+1,6 %). */
+export const SMIC_LAST_INCREASE_PERCENT = 1.6;
 
 /**
  * Cumul brut théorique sur l'année civile 2026 (temps plein au SMIC) :
- * 5 mois (janv.-mai) à l'ancien taux + 7 mois (juin-déc.) au taux actuel.
+ * 5 mois (janv.-mai) + 6 mois (juin-nov.) + 1 mois (décembre).
+ * Distinct de la projection annualisée 12 × barème de décembre.
  * Ce n'est pas un montant officiel publié : c'est un exemple pédagogique.
  */
 export const SMIC_CALENDAR_YEAR_2026 = {
-  monthsAtPreviousRate: 5,
-  monthsAtCurrentRate: 7,
-  /** 5 × 1 823,03 + 7 × 1 867,02 */
-  grossCumulative: 22184.29,
+  monthsAtJanuaryRate: 5,
+  monthsAtJuneRate: 6,
+  monthsAtDecemberRate: 1,
+  /** 5 × 1 823,03 + 6 × 1 867,02 + 1 × 1 897,35 */
+  grossCumulative: 22214.62,
 } as const;
 
 /**
@@ -90,6 +105,12 @@ export const SMIC_FRESHNESS_LINE = `${SMIC_BAREME_APPLICABLE_LINE}. ${SMIC_BAREM
 export const SMIC_VALIDITY_LINE = SMIC_FRESHNESS_LINE;
 
 export const SMIC_SOURCES = {
+  decretDecembre2026: {
+    label:
+      "Décret n° 2026-1082 du 25 novembre 2026 relatif au relèvement du salaire minimum de croissance",
+    org: "Légifrance (Journal officiel)",
+    href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987",
+  },
   arreteMai2026: {
     label: "Arrêté du 22 mai 2026 relatif au relèvement du salaire minimum de croissance",
     org: "Légifrance (Journal officiel du 24 mai 2026)",
@@ -106,6 +127,11 @@ export const SMIC_SOURCES = {
     org: "Service-Public.fr",
     href: "https://www.service-public.fr/particuliers/vosdroits/F2300",
   },
+  servicePublicEntreprendre: {
+    label: "Smic (montants bruts et nets indicatifs)",
+    org: "entreprendre.service-public.gouv.fr",
+    href: "https://entreprendre.service-public.gouv.fr/vosdroits/F2300",
+  },
   tempsPartiel: {
     label: "Temps partiel d'un salarié dans le secteur privé – Service Public",
     org: "Service-Public.fr",
@@ -115,6 +141,11 @@ export const SMIC_SOURCES = {
     label: "Revalorisation du SMIC au 1er juin 2026",
     org: "Ministère du Travail",
     href: "https://travail-emploi.gouv.fr/revalorisation-du-smic-au-1er-juin-2026",
+  },
+  ministereTravailHistoriqueTaux: {
+    label: "Le SMIC (salaire minimum de croissance)",
+    org: "Ministère du Travail",
+    href: "https://travail-emploi.gouv.fr/le-smic-salaire-minimum-de-croissance",
   },
   codeTravailPrincipes: {
     label: "Code du travail : articles L. 3231-2 à L. 3231-3 (principes du Smic)",
@@ -153,7 +184,11 @@ export const SMIC_LABELS = {
   annualNet: `${formatSmicEuro(SMIC_CURRENT.annualNetIndicative, 2)}\u00a0€`,
   previousHourlyGross: `${formatSmicEuro(SMIC_PREVIOUS.hourlyGross, 2)}\u00a0€`,
   previousMonthlyGross: `${formatSmicEuro(SMIC_PREVIOUS.monthlyGross, 2)}\u00a0€`,
-  increasePercent: `${formatSmicEuro(SMIC_LAST_INCREASE_PERCENT, 2)}\u00a0%`,
+  januaryHourlyGross: `${formatSmicEuro(SMIC_PREVIOUS_2026_JAN.hourlyGross, 2)}\u00a0€`,
+  januaryMonthlyGross: `${formatSmicEuro(SMIC_PREVIOUS_2026_JAN.monthlyGross, 2)}\u00a0€`,
+  juneHourlyGross: `${formatSmicEuro(SMIC_PREVIOUS.hourlyGross, 2)}\u00a0€`,
+  juneMonthlyGross: `${formatSmicEuro(SMIC_PREVIOUS.monthlyGross, 2)}\u00a0€`,
+  increasePercent: `${formatSmicEuro(SMIC_LAST_INCREASE_PERCENT, 1)}\u00a0%`,
   monthlyHours: formatSmicEuro(SMIC_MONTHLY_HOURS, 2),
   calendarYearGrossCumulative: `${formatSmicEuro(SMIC_CALENDAR_YEAR_2026.grossCumulative, 2)}\u00a0€`,
 } as const;

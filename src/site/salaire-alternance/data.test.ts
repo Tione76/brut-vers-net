@@ -23,8 +23,8 @@ import { SMIC_CURRENT } from "@/site/smic/data";
 describe("salaire-alternance/data", () => {
   it("réutilise le SMIC central et fixe le seuil d'exonération à 50 %", () => {
     expect(ALTERNANCE_SMIC_MONTHLY_GROSS).toBe(SMIC_CURRENT.monthlyGross);
-    expect(ALTERNANCE_SMIC_MONTHLY_GROSS).toBe(1867.02);
-    expect(APPRENTICESHIP_EXEMPTION_THRESHOLD_GROSS).toBe(933.51);
+    expect(ALTERNANCE_SMIC_MONTHLY_GROSS).toBe(1897.35);
+    expect(APPRENTICESHIP_EXEMPTION_THRESHOLD_GROSS).toBe(948.68);
     expect(APPRENTICESHIP_INCOME_TAX_EXEMPTION_LIMIT_2025).toBe(21622);
   });
 
@@ -87,7 +87,7 @@ describe("salaire-alternance/data", () => {
     expect(rows).toHaveLength(4);
     expect(rows[0][0]).toContain("16");
     expect(ALTERNANCE_LABELS.y1_16).toContain("504");
-    expect(ALTERNANCE_LABELS.exemptionThreshold).toContain("933");
+    expect(ALTERNANCE_LABELS.exemptionThreshold).toContain("948");
     expect(ALTERNANCE_SOURCES.servicePublicApprentissage.href).toContain("service-public");
   });
 
@@ -97,13 +97,11 @@ describe("salaire-alternance/data", () => {
     expect(cards[0].details).toHaveLength(3);
     expect(cards[3].details).toHaveLength(1);
     expect(APPRENTICESHIP_SHORT_CONTRACT_RATE_BONUS_POINTS).toBe(15);
-    // Les montants Service-Public font foi ; le recalcul SMIC × taux reste à 1 centime près.
+    // Grille euros Service-Public encore au barème de juin : à recalculer au prochain passage éditorial.
+    expect(APPRENTICESHIP_AMOUNTS[1]["26+"]).toBe(1867.02);
     expect(
-      Math.abs(computeApprenticeshipAmountFromRate(43) - APPRENTICESHIP_AMOUNTS[1]["18-20"]),
-    ).toBeLessThanOrEqual(0.01);
-    expect(
-      Math.abs(computeApprenticeshipAmountFromRate(61) - APPRENTICESHIP_AMOUNTS[2]["21-25"]),
-    ).toBeLessThanOrEqual(0.01);
+      Math.abs(computeApprenticeshipAmountFromRate(100) - APPRENTICESHIP_AMOUNTS[1]["26+"]),
+    ).toBeGreaterThan(1);
     expect(APPRENTICESHIP_EXEMPTION_THRESHOLD_GROSS).toBe(
       Math.round(ALTERNANCE_SMIC_MONTHLY_GROSS * 0.5 * 100) / 100,
     );

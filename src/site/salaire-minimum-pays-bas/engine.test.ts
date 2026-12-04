@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SMIC_CURRENT } from "@/site/smic/data";
 import {
   NL_ADULT_HOURLY,
   NL_ANNUAL_20,
@@ -26,6 +27,7 @@ import {
   holidayAllowanceFromAnnual,
   monthlyFromHourlyWeekly,
   nlLegalHourlyRate,
+  percentDiffVsBase,
 } from "./engine";
 
 describe("salaire minimum Pays-Bas - engine", () => {
@@ -73,8 +75,9 @@ describe("salaire minimum Pays-Bas - engine", () => {
 
   it("distingue taux actuel, écart français et annonce 2027", () => {
     expect(NL_ADULT_HOURLY).toBe(14.99);
-    expect(NL_COMPARE_FR_HOURLY).toBe(12.31);
-    expect(NL_HOURLY_PCT_VS_FR).toBe(21.8);
+    expect(NL_COMPARE_FR_HOURLY).toBe(SMIC_CURRENT.hourlyGross);
+    expect(percentDiffVsBase(NL_ADULT_HOURLY, SMIC_CURRENT.hourlyGross)).toBe(19.8);
+    expect(NL_HOURLY_PCT_VS_FR).toBe(19.8);
     expect(NL_2027_ADULT).toBe(15.29);
     expect(NL_2027_ADULT).not.toBe(NL_ADULT_HOURLY);
   });

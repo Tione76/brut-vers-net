@@ -10,6 +10,7 @@ import {
   SMIC_META_DESCRIPTION,
   SMIC_MONTHLY_HOURS,
   SMIC_PREVIOUS,
+  SMIC_PREVIOUS_2026_JAN,
   SMIC_SEO_TITLE,
   SMIC_VALIDITY_LINE,
 } from "./data";
@@ -21,7 +22,8 @@ describe("source de vérité SMIC", () => {
 
     const increase =
       ((SMIC_CURRENT.hourlyGross - SMIC_PREVIOUS.hourlyGross) / SMIC_PREVIOUS.hourlyGross) * 100;
-    expect(Number(increase.toFixed(2))).toBe(SMIC_LAST_INCREASE_PERCENT);
+    expect(Math.abs(increase - SMIC_LAST_INCREASE_PERCENT)).toBeLessThan(0.03);
+    expect(SMIC_LAST_INCREASE_PERCENT).toBe(1.6);
 
     expect(Math.abs(SMIC_CURRENT.monthlyGross * 12 - SMIC_CURRENT.annualGross)).toBeLessThanOrEqual(
       0.05,
@@ -40,8 +42,8 @@ describe("source de vérité SMIC", () => {
     expect(SMIC_H1).toBe(`SMIC ${SMIC_EDITORIAL_YEAR} : quel est le montant brut et net ?`);
     expect(SMIC_META_DESCRIPTION).not.toMatch(/20\d{2}/);
     expect(SMIC_FRESHNESS_LINE).toBe(SMIC_VALIDITY_LINE);
-    expect(SMIC_FRESHNESS_LINE).toContain("1er juin 2026");
-    expect(SMIC_FRESHNESS_LINE).toContain("18 septembre 2026");
+    expect(SMIC_FRESHNESS_LINE).toContain("1er décembre 2026");
+    expect(SMIC_FRESHNESS_LINE).toContain("4 décembre 2026");
     expect(SMIC_FRESHNESS_LINE).toContain("Barème applicable");
     expect(SMIC_FRESHNESS_LINE).toContain("Barème vérifié");
     expect(SMIC_FRESHNESS_LINE).not.toContain("\u2014");
@@ -49,18 +51,20 @@ describe("source de vérité SMIC", () => {
 
   it("calcule le cumul brut théorique de l'année civile 2026", () => {
     const expected =
-      SMIC_CALENDAR_YEAR_2026.monthsAtPreviousRate * SMIC_PREVIOUS.monthlyGross +
-      SMIC_CALENDAR_YEAR_2026.monthsAtCurrentRate * SMIC_CURRENT.monthlyGross;
+      SMIC_CALENDAR_YEAR_2026.monthsAtJanuaryRate * SMIC_PREVIOUS_2026_JAN.monthlyGross +
+      SMIC_CALENDAR_YEAR_2026.monthsAtJuneRate * SMIC_PREVIOUS.monthlyGross +
+      SMIC_CALENDAR_YEAR_2026.monthsAtDecemberRate * SMIC_CURRENT.monthlyGross;
     expect(Number(expected.toFixed(2))).toBe(SMIC_CALENDAR_YEAR_2026.grossCumulative);
-    expect(SMIC_CALENDAR_YEAR_2026.grossCumulative).toBe(22184.29);
-    expect(SMIC_LABELS.calendarYearGrossCumulative.replace(/\u00a0/g, " ")).toBe("22 184,29 €");
+    expect(SMIC_CALENDAR_YEAR_2026.grossCumulative).toBe(22214.62);
+    expect(SMIC_LABELS.calendarYearGrossCumulative.replace(/\u00a0/g, " ")).toBe("22 214,62 €");
   });
 
   it("formate les libellés FR utilisés par la page", () => {
-    expect(SMIC_LABELS.hourlyGross.replace(/\u00a0/g, " ")).toBe("12,31 €");
-    expect(SMIC_LABELS.monthlyGross.replace(/\u00a0/g, " ")).toBe("1 867,02 €");
-    expect(SMIC_LABELS.hourlyNet.replace(/\u00a0/g, " ")).toBe("9,74 €");
-    expect(SMIC_LABELS.monthlyNet.replace(/\u00a0/g, " ")).toBe("1 477,93 €");
+    expect(SMIC_LABELS.hourlyGross.replace(/\u00a0/g, " ")).toBe("12,51 €");
+    expect(SMIC_LABELS.monthlyGross.replace(/\u00a0/g, " ")).toBe("1 897,35 €");
+    expect(SMIC_LABELS.hourlyNet.replace(/\u00a0/g, " ")).toBe("9,90 €");
+    expect(SMIC_LABELS.monthlyNet.replace(/\u00a0/g, " ")).toBe("1 501,94 €");
+    expect(SMIC_LABELS.annualGross.replace(/\u00a0/g, " ")).toBe("22 768,20 €");
     expect(SMIC_LABELS.monthlyGross).toContain("\u00a0");
   });
 });

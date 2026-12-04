@@ -9,6 +9,7 @@ import {
   SMIC_LABELS,
   SMIC_META_DESCRIPTION,
   SMIC_PREVIOUS,
+  SMIC_PREVIOUS_2026_JAN,
   SMIC_SEO_TITLE,
   SMIC_SOURCES,
   SMIC_VERIFIED_ON_LABEL,
@@ -37,7 +38,7 @@ export const smicGuide: Guide = {
   subtitle:
     "Montants actuellement applicables, estimation nette et règles de revalorisation, à partir des sources officielles.",
   publishedAt: "2026-09-04",
-  updatedAt: "2026-09-07",
+  updatedAt: "2026-12-04",
   introduction: [
     "Le SMIC est le salaire minimum légal en France : un employeur ne peut pas rémunérer un salarié majeur en dessous de son montant horaire brut. Le brut est la référence réglementaire ; le net n'est qu'une estimation, car il dépend des cotisations et de la situation de paie.",
     `Cette page présente les montants du SMIC actuellement applicables en ${SMIC_EDITORIAL_YEAR} et est mise à jour à chaque revalorisation.`,
@@ -61,7 +62,7 @@ export const smicGuide: Guide = {
       `Brut légal actuel : ${SMIC_LABELS.hourlyGross} / h, soit ${SMIC_LABELS.monthlyGross} / mois à 35 h.`,
       "Le net publié par Service-Public est indicatif et peut différer de votre bulletin.",
       `Dernière revalorisation : ${SMIC_EFFECTIVE_FROM_LABEL} (+ ${SMIC_LABELS.increasePercent}).`,
-      "Une nouvelle hausse en cours d'année n'est possible que si les conditions légales d'inflation sont réunies.",
+      "Une hausse en cours d'année peut venir d'une revalorisation automatique liée à l'inflation, ou d'une revalorisation annuelle anticipée assortie d'un éventuel coup de pouce.",
     ],
   },
   sections: [
@@ -73,13 +74,13 @@ export const smicGuide: Guide = {
           type: "callout",
           variant: "tip",
           paragraphs: [
-            "Le 9 novembre 2026, le gouvernement a annoncé une hausse du SMIC de 1,6 % à compter du 1er décembre 2026. Cette hausse n'est pas encore le barème applicable : les montants ci-dessous restent ceux du 1er juin 2026.",
+            `Depuis le ${SMIC_EFFECTIVE_FROM_LABEL}, le barème applicable intègre la hausse de ${SMIC_LABELS.increasePercent} formalisée par le décret n° 2026-1082 du 25 novembre 2026. Les montants ci-dessous sont ceux de décembre.`,
           ],
         },
         {
           type: "internal-link",
           variant: "guide",
-          intro: "Pour le détail de l'annonce, la date prévue et le montant net annoncé,",
+          intro: "Pour le contexte de cette revalorisation et ses conséquences sur la paie,",
           label: "lire notre actualité sur la hausse du SMIC en décembre 2026",
           href: "/actu/hausse-smic-decembre-2026",
         },
@@ -154,17 +155,17 @@ export const smicGuide: Guide = {
       blocks: [
         {
           type: "paragraph",
-          text: `Le montant annuel du tableau (${SMIC_LABELS.annualGross} brut, net indicatif ≈ ${SMIC_LABELS.annualNet}) correspond à 12 mois au taux actuellement en vigueur, sans 13e mois, primes ni heures supplémentaires.`,
+          text: `La projection annualisée au barème de décembre (${SMIC_LABELS.annualGross} brut, net indicatif ≈ ${SMIC_LABELS.annualNet}) correspond à 12 mois au taux actuellement en vigueur, sans 13e mois, primes ni heures supplémentaires. Ce n'est pas le cumul réel de l'année civile ${SMIC_EDITORIAL_YEAR}.`,
         },
         {
           type: "paragraph",
-          text: `Pour un salarié rémunéré au SMIC toute l'année civile ${SMIC_EDITORIAL_YEAR}, le cumul brut théorique est de ${SMIC_LABELS.calendarYearGrossCumulative}, compte tenu des ${SMIC_CALENDAR_YEAR_2026.monthsAtPreviousRate} premiers mois à l'ancien taux (${SMIC_LABELS.previousMonthlyGross}) et des ${SMIC_CALENDAR_YEAR_2026.monthsAtCurrentRate} mois au nouveau taux (${SMIC_LABELS.monthlyGross}), hors primes, absences et autres éléments de rémunération.`,
+          text: `Pour un salarié rémunéré au SMIC toute l'année civile ${SMIC_EDITORIAL_YEAR}, le cumul brut théorique est de ${SMIC_LABELS.calendarYearGrossCumulative}, compte tenu des ${SMIC_CALENDAR_YEAR_2026.monthsAtJanuaryRate} premiers mois au taux de janvier (${SMIC_LABELS.januaryMonthlyGross}), des ${SMIC_CALENDAR_YEAR_2026.monthsAtJuneRate} mois au taux de juin (${SMIC_LABELS.juneMonthlyGross}) et du mois de décembre au taux actuel (${SMIC_LABELS.monthlyGross}), hors primes, absences et autres éléments de rémunération.`,
         },
         {
           type: "callout",
           variant: "tip",
           paragraphs: [
-            "Ce cumul n'est pas un montant officiel unique : c'est un exemple théorique pour un temps plein au SMIC sur toute l'année, sans variation de situation.",
+            "Ce cumul civil n'est pas un montant officiel unique : c'est un exemple théorique pour un temps plein au SMIC sur toute l'année, sans variation de situation. Il se distingue de la projection 12 × barème de décembre.",
           ],
         },
       ],
@@ -290,7 +291,7 @@ export const smicGuide: Guide = {
       blocks: [
         {
           type: "paragraph",
-          text: `La dernière revalorisation applicable date du ${SMIC_EFFECTIVE_FROM_LABEL} (+ ${SMIC_LABELS.increasePercent}). Elle est formalisée par l'arrêté du 22 mai 2026 relatif au relèvement du salaire minimum de croissance, publié au Journal officiel du 24 mai 2026.`,
+          text: `La dernière revalorisation applicable date du ${SMIC_EFFECTIVE_FROM_LABEL} (+ ${SMIC_LABELS.increasePercent}). Elle est formalisée par le décret n° 2026-1082 du 25 novembre 2026. Le barème de juin reste le montant applicable de juin à novembre.`,
         },
         {
           type: "table",
@@ -298,10 +299,16 @@ export const smicGuide: Guide = {
           headers: ["Date", "SMIC horaire brut", "SMIC mensuel brut (35 h)", "Évolution"],
           rows: [
             [
-              SMIC_PREVIOUS.effectiveFromLabel,
-              SMIC_LABELS.previousHourlyGross,
-              SMIC_LABELS.previousMonthlyGross,
+              SMIC_PREVIOUS_2026_JAN.effectiveFromLabel,
+              SMIC_LABELS.januaryHourlyGross,
+              SMIC_LABELS.januaryMonthlyGross,
               "-",
+            ],
+            [
+              SMIC_PREVIOUS.effectiveFromLabel,
+              SMIC_LABELS.juneHourlyGross,
+              SMIC_LABELS.juneMonthlyGross,
+              "+ 2,41 %",
             ],
             [
               SMIC_EFFECTIVE_FROM_LABEL,
@@ -319,7 +326,7 @@ export const smicGuide: Guide = {
       blocks: [
         {
           type: "paragraph",
-          text: "Oui, en théorie : le mécanisme automatique peut se déclencher à nouveau si l'inflation concernée progresse d'au moins 2 % depuis la dernière fixation. Un coup de pouce gouvernemental reste aussi possible.",
+          text: `Après le ${SMIC_EFFECTIVE_FROM_LABEL}, une nouvelle hausse avant la revalorisation annuelle de janvier reste possible en théorie si l'indice des prix concerné progresse d'au moins 2 % depuis la dernière fixation, ou en cas de décision gouvernementale.`,
         },
         {
           type: "callout",
@@ -445,6 +452,13 @@ export const smicGuide: Guide = {
         {
           type: "internal-link",
           variant: "guide",
+          intro: `${SMIC_SOURCES.decretDecembre2026.org} :`,
+          label: SMIC_SOURCES.decretDecembre2026.label,
+          href: SMIC_SOURCES.decretDecembre2026.href,
+        },
+        {
+          type: "internal-link",
+          variant: "guide",
           intro: `${SMIC_SOURCES.arreteMai2026.org} :`,
           label: SMIC_SOURCES.arreteMai2026.label,
           href: SMIC_SOURCES.arreteMai2026.href,
@@ -455,6 +469,13 @@ export const smicGuide: Guide = {
           intro: `${SMIC_SOURCES.servicePublic.org} :`,
           label: SMIC_SOURCES.servicePublic.label,
           href: SMIC_SOURCES.servicePublic.href,
+        },
+        {
+          type: "internal-link",
+          variant: "guide",
+          intro: `${SMIC_SOURCES.ministereTravailHistoriqueTaux.org} :`,
+          label: SMIC_SOURCES.ministereTravailHistoriqueTaux.label,
+          href: SMIC_SOURCES.ministereTravailHistoriqueTaux.href,
         },
         {
           type: "internal-link",
@@ -504,12 +525,12 @@ export const smicGuide: Guide = {
     {
       question: "Quand le SMIC augmente-t-il ?",
       answer:
-        "Chaque année au 1er janvier, et éventuellement en cours d'année si l'inflation concernée progresse d'au moins 2 % depuis la dernière fixation. Un coup de pouce gouvernemental reste possible.",
+        "Chaque année au 1er janvier. En cours d'année, une hausse automatique peut intervenir si l'inflation concernée progresse d'au moins 2 % depuis la dernière fixation. Une revalorisation annuelle anticipée ou un coup de pouce gouvernemental restent aussi possibles, comme en décembre 2026.",
     },
     {
       question: "Le SMIC peut-il augmenter plusieurs fois dans l'année ?",
       answer:
-        "Oui, si les conditions légales d'une revalorisation automatique sont à nouveau réunies, ou en cas de décision gouvernementale. Aucune hausse future n'est acquise sans texte officiel.",
+        "Oui : revalorisation annuelle, hausse automatique liée à l'inflation, ou décision gouvernementale (anticipation ou coup de pouce). En 2026, trois barèmes se sont succédé en janvier, juin et décembre. Aucune hausse future n'est acquise sans texte officiel.",
     },
     {
       question: "Une convention collective peut-elle prévoir un salaire supérieur au SMIC ?",

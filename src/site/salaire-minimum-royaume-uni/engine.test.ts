@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SMIC_CURRENT } from "@/site/smic/data";
 import {
   UK_ANNUAL_20,
   UK_ANNUAL_35,
@@ -33,6 +34,7 @@ import {
   fourWeeksFromHourlyWeekly,
   gbpToEur,
   monthlyFromHourlyWeekly,
+  percentDiffVsBase,
   ukLegalHourlyRate,
 } from "./engine";
 
@@ -86,12 +88,13 @@ describe("salaire minimum Royaume-Uni - engine", () => {
     expect(UK_ECB_EUR_PER_GBP).toBe(0.83578);
     expect(gbpToEur(12.71, 0.83578)).toBe(15.21);
     expect(UK_NLW_IN_EUR).toBe(15.21);
-    expect(UK_HOURLY_PCT_VS_FR).toBe(23.5);
+    expect(percentDiffVsBase(UK_NLW_IN_EUR, SMIC_CURRENT.hourlyGross)).toBe(21.6);
+    expect(UK_HOURLY_PCT_VS_FR).toBe(21.6);
     expect(UK_MONTHLY_35_IN_EUR).toBe(2306.45);
     expect(UK_MONTHLY_35_IN_EUR).not.toBe(
       gbpToEur(UK_MONTHLY_35, UK_ECB_EUR_PER_GBP),
     );
-    expect(UK_COMPARE_FR_HOURLY).toBe(12.31);
+    expect(UK_COMPARE_FR_HOURLY).toBe(SMIC_CURRENT.hourlyGross);
   });
 
   it("distingue taux actuel, taux 2027 annoncé et Living Wage volontaire", () => {

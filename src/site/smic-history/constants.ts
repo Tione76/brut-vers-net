@@ -17,9 +17,9 @@ export const SMIC_HISTORY_META_DESCRIPTION =
   "Découvrez l’évolution du SMIC depuis 1950 : montants horaires et mensuels, dates d’augmentation, ancien SMIC en francs et historique année par année.";
 
 export const SMIC_HISTORY_PUBLISHED_AT = "2026-09-26";
-export const SMIC_HISTORY_UPDATED_AT = "2026-09-26";
-export const SMIC_HISTORY_VERIFIED_ON = "2026-09-26";
-export const SMIC_HISTORY_VERIFIED_ON_LABEL = "26 septembre 2026";
+export const SMIC_HISTORY_UPDATED_AT = "2026-12-04";
+export const SMIC_HISTORY_VERIFIED_ON = "2026-12-04";
+export const SMIC_HISTORY_VERIFIED_ON_LABEL = "4 décembre 2026";
 
 /** Taux officiel de conversion (règlement CE n° 2866/98). Ce n'est pas un équivalent de pouvoir d'achat. */
 export const EUR_FRF_OFFICIAL_RATE = 6.55957;
@@ -96,6 +96,8 @@ export const SMIC_HISTORY_SOURCES = {
     href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050392683",
   },
   ministereJuin2026: SMIC_SOURCES.ministereTravailRevaloJuin2026,
+  decretDecembre2026: SMIC_SOURCES.decretDecembre2026,
+  ministereHistoriqueTaux: SMIC_SOURCES.ministereTravailHistoriqueTaux,
   inseeIpcDefinition: {
     label: "Indice des prix à la consommation (définition Insee)",
     org: "Insee",

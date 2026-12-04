@@ -87,7 +87,7 @@ describe("page pilier SMIC", () => {
     expect(guide.faq.length).toBeGreaterThanOrEqual(7);
     expect(guide.faq.length).toBeLessThanOrEqual(10);
     expect(guide.breadcrumbLabel).toBe("SMIC");
-    expect(guide.updatedAt).toBe("2026-09-07");
+    expect(guide.updatedAt).toBe("2026-12-04");
     expect(JSON.stringify(guide)).toContain("Annuel (12 mois au taux actuel)");
     expect(JSON.stringify(guide)).toContain(SMIC_LABELS.calendarYearGrossCumulative);
     expect(JSON.stringify(guide)).toContain("prime d'activité et le RSA");
@@ -119,10 +119,10 @@ describe("page pilier SMIC", () => {
     expect(blob).toContain(SMIC_LABELS.hourlyNet);
     expect(blob).toContain(SMIC_LABELS.monthlyNet);
     expect(blob).toContain(SMIC_LABELS.annualGross);
-    expect(SMIC_EFFECTIVE_FROM).toBe("2026-06-01");
-    expect(SMIC_CURRENT.hourlyGross).toBe(12.31);
-    expect(SMIC_CURRENT.monthlyGross).toBe(1867.02);
-    expect(SMIC_PREVIOUS.hourlyGross).toBe(12.02);
-    expect(SMIC_LAST_INCREASE_PERCENT).toBe(2.41);
+    expect(SMIC_EFFECTIVE_FROM).toBe("2026-12-01");
+    expect(SMIC_CURRENT.hourlyGross).toBe(12.51);
+    expect(SMIC_CURRENT.monthlyGross).toBe(1897.35);
+    expect(SMIC_PREVIOUS.hourlyGross).toBe(12.31);
+    expect(SMIC_LAST_INCREASE_PERCENT).toBe(1.6);
   });
 });

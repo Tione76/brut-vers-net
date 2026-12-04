@@ -134,9 +134,9 @@ describe("graphique en paliers du SMIC horaire brut", () => {
   it("termine sur le dernier taux applicable", () => {
     const last = LEGAL_SMIC_ENTRIES.filter((entry) => entry.seriesKind === "legal").at(-1)!;
     expect(SMIC_CHART_LAST_STEP.effectiveDate).toBe(last.effectiveDate);
-    expect(SMIC_CHART_LAST_STEP.effectiveDate).toBe("2026-06-01");
-    expect(SMIC_CHART_LAST_STEP.hourlyLabel).toBe("12,31\u00a0€");
-    expect(SMIC_CHART_LAST_STEP.rangeLabel).toBe("Depuis le 1er juin 2026");
+    expect(SMIC_CHART_LAST_STEP.effectiveDate).toBe("2026-12-01");
+    expect(SMIC_CHART_LAST_STEP.hourlyLabel).toBe("12,51\u00a0€");
+    expect(SMIC_CHART_LAST_STEP.rangeLabel).toBe("Depuis le 1er décembre 2026");
     expect(SMIC_CHART_LAST_STEP.xEnd).toBe(100);
   });
 

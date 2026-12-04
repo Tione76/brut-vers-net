@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SMIC_CURRENT } from "@/site/smic/data";
 import {
   LU_COMPARE_FR_HOURLY,
   LU_COMPARE_FR_MONTHLY,
@@ -44,10 +45,10 @@ describe("salaire minimum Luxembourg - engine", () => {
   });
 
   it("calcule l'écart horaire avec le SMIC français", () => {
-    expect(LU_COMPARE_FR_HOURLY).toBe(12.31);
-    expect(LU_COMPARE_FR_MONTHLY).toBe(1867.02);
-    expect(percentDiffVsBase(16.0192, 12.31)).toBe(30.1);
-    expect(LU_COMPARE_HOURLY_PCT_VS_FR).toBe(30.1);
+    expect(LU_COMPARE_FR_HOURLY).toBe(SMIC_CURRENT.hourlyGross);
+    expect(LU_COMPARE_FR_MONTHLY).toBe(SMIC_CURRENT.monthlyGross);
+    expect(percentDiffVsBase(16.0192, SMIC_CURRENT.hourlyGross)).toBe(28.1);
+    expect(LU_COMPARE_HOURLY_PCT_VS_FR).toBe(28.1);
   });
 
   it("aligne le job de vacances majeur sur 80 % du SSM adulte", () => {
